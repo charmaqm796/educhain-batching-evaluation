@@ -50,6 +50,7 @@ Prague gas schedule (py-evm through web3.py's `EthereumTesterProvider`). Benchma
 | `observer_test.py` | Predicted scores readable by a chain observer | `results/observer*.json` |
 | `test_equivocation.py`, `registrar_check.py` | Two leaves per student in one batch; registrar check before acceptance | `results/equivocation/equivocation.json` |
 | `bench_attested.py` | Cost of registrar acceptance | `results/equivocation/bench_attested.json` |
+| `bench_real_payload.py` | End-to-end check: 30 genuine LSTM predictions (BBB-2014J, week 16, input `results/real_payload/onchain_payload.json`) anchored in V2b, D2 and D2-att, compared with the synthetic benchmarks | `results/real_payload/bench_real_payload.json` |
 | `audit/audit_gas.py` | Recomputes life-cycle figures from raw data; storage-slot ablation | `audit/results/audit_gas.json` |
 | `audit/audit_security.py` | Proof lengths, attacks on the challenge, privacy leaks | `audit/results/audit_security*.json` |
 | `audit/security_matrix.py` | Builds the 18-property matrix from the JSON outputs | `audit/results/security_matrix.md` |
@@ -58,7 +59,8 @@ Prague gas schedule (py-evm through web3.py's `EthereumTesterProvider`). Benchma
 ## Scope and limitations
 
 - All measurements use a **local EVM**: no test-network or main-network deployment, no latency or fee-market data.
-- All commitments are **synthetic** (random hashes and scores). No real student data and no trained model output are included. Gas does not depend on the committed values.
+- The benchmarks use **synthetic** commitments (random hashes and scores); gas depends on committed values only through the zero/non-zero pattern of calldata bytes.
+- One end-to-end check uses 30 **genuine** predictions of the EduChain LSTM (`results/real_payload/onchain_payload.json`): pseudonymous addresses, predicted scores, input and encrypted-report hashes and official-grade proxies derived from the public, anonymised OULAD dataset. Its per-transaction gas stays within 1.6 gas of the synthetic means.
 - The security properties are checked by executable scenarios, not by formal verification.
 
 ## Contact

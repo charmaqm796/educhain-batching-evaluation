@@ -31,4 +31,5 @@ python3 test_equivocation.py > results/equivocation/equivocation.txt
 HYBRID=EduChainHybridAttested python3 test_properties_designs.py > results/equivocation/properties_attested.txt
 python3 test_regression_replay.py EduChainHybridAttested > results/equivocation/regression_replay_attested.txt
 python3 bench_attested.py > /dev/null
+python3 bench_real_payload.py > /dev/null
 echo "done"
