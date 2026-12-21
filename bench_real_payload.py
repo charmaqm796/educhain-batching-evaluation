@@ -1,6 +1,6 @@
 """End-to-end check with GENUINE LSTM predictions (not synthetic commitments).
 
-Input: results/real_payload/onchain_payload.json, exported by the EduChain notebook (section 9) of the
+Input: data/onchain_payload.json, exported by the EduChain notebook (section 9) of the
 original run reported in [1] (model hash 0x2f2daf69...a33): 30 test students of BBB-2014J at week 16, with
 the predicted score, the per-student input hash, the encrypted-report digest and the official-grade proxy.
 Salts are generated here (they are created by whoever anchors the batch; the notebook does not export them).
@@ -21,7 +21,8 @@ from registrar_check import registrar_check
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results", "real_payload")
-P = json.load(open(os.path.join(OUT, "onchain_payload.json")))
+os.makedirs(OUT, exist_ok=True)
+P = json.load(open(os.path.join(HERE, "data", "onchain_payload.json")))
 course = bytes(Web3.keccak(text=P["course_id"]))
 hM = bytes.fromhex(P["model_hash"][2:])
 TH = P["passing_threshold"]
