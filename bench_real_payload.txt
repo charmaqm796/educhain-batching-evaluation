@@ -1,0 +1,13 @@
+Genuine LSTM predictions: 30 students of BBB-2014J, model 0x2f2daf69..., scores [0, 97], 28 with official grade >= 40
+V2b first            real  122,715.2  synthetic  122,713.6  diff     +1.6 gas (+0.001 %)
+V2b grade            real   31,952.8  synthetic   31,952.4  diff     +0.4 gas (+0.001 %)
+V2b issue            real   63,026.6  synthetic   63,025.4  diff     +1.2 gas (+0.002 %)
+D2 batch             real  126,285.0  synthetic  126,285.0  diff     +0.0 gas (+0.000 %)
+D2 closeCourse       real   30,201.0  synthetic   30,201.0  diff     +0.0 gas (+0.000 %)
+D2 grade             real   51,209.8  synthetic   51,210.6  diff     -0.8 gas (-0.002 %)
+D2 issue             real   34,503.6  synthetic   34,503.6  diff     -0.0 gas (-0.000 %)
+D2-att batch         real  126,285.0  synthetic  126,285.0  diff     +0.0 gas (+0.000 %)
+D2-att acceptBatch   real   51,474.0  synthetic   51,474.0  diff     +0.0 gas (+0.000 %)
+D2: 30/30 leaves verify; honest challenge reverted: True
+D2-att: registrar check ok=True; verify before accept 0/30, after 30/30; honest challenge reverted: True
+V2b: issuance blocked for 2 student(s) below the threshold; observer recovers 30/30 predicted scores from V2b events (D2 posts only the root)

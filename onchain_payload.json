@@ -1,0 +1,247 @@
+{
+ "course_id": "BBB-2014J",
+ "model_hash": "0x2f2daf69feacb87a9cf9f648bb4d2318cc19ab84e3c6528a2e88c104d7c82a33",
+ "passing_threshold": 40,
+ "evaluations": [
+  {
+   "student": "0x732a8fe59df627117815e43a9bfbede0aab6e216",
+   "predicted_score": 24,
+   "input_hash": "0x24e69664fc653808d32b9b887a42af6d792d41458351337b44f7ffe5d8714550",
+   "report_digest": "0x95867a9df692c5ded37ffffa76f7b6e7a54f7c9f88ff261a2ec06720c3b8a3fe",
+   "official_grade": 64,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0x04121dcb6fb2c5398126ebb52d12342c0028a14f",
+   "predicted_score": 58,
+   "input_hash": "0x25ca207f0ce8999211551dc627d7b6da2366b965c182d7abcf8e3606a4861ba1",
+   "report_digest": "0xac91491a50fe7b5336af20627f5fca320b1986161393c90a4942dfd931626956",
+   "official_grade": 62,
+   "final_result": "Fail"
+  },
+  {
+   "student": "0x9bcc82cf3016765f40ec57165b16c3df0770e874",
+   "predicted_score": 6,
+   "input_hash": "0x62a78b7f0a4b3b432e8ee617f537703032af200dea8d995eae1854cb98fb77ea",
+   "report_digest": "0x59217b8fe1f70df5aefd2e2ca4b5c97bf5271c077786e61430b50f4b2422b865",
+   "official_grade": 61,
+   "final_result": "Withdrawn"
+  },
+  {
+   "student": "0x758bbabb34c0de988d0d39d9da744c976e35ff2e",
+   "predicted_score": 45,
+   "input_hash": "0x6ebab311ea5601f05bca1616432ada860e6c2a737eee7898fa760be1a1b0492a",
+   "report_digest": "0xcfa363675b8059915cb72c3e531e4affbdaab7664bcfd3e646daf5da0d3ff3bc",
+   "official_grade": 55,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0x68d34809d71f0195d45fc303dd1f36b95e475666",
+   "predicted_score": 15,
+   "input_hash": "0xfab035c788dc1e02f95519e0a7da62f114ded383f794a9308cb07e15a7e2651c",
+   "report_digest": "0x10fd2f3701d4c4f61402e74499c7fcbc987fd95eda41960804ad5b6d4de96115",
+   "official_grade": 50,
+   "final_result": "Withdrawn"
+  },
+  {
+   "student": "0xe1f422469922c64302682cdabb584536a6d660cd",
+   "predicted_score": 95,
+   "input_hash": "0x73e00ef981352b2c97486a670131ff66bb82d11469ef0b64f960b2d8d9c317c2",
+   "report_digest": "0x7968e5b2f75de2c6bba39dad3209036568e8f8969c2631447da98376c882189c",
+   "official_grade": 72,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0xbb45add702856647b99ca684d36de22089433031",
+   "predicted_score": 82,
+   "input_hash": "0x28c470c74a3610393ff47adff9baca0e054a361ffa4ae98522058ce0fcf0e3fd",
+   "report_digest": "0xe37c8be394020ba7fd54cfd98049aa8b566eae638bd5d6f462130022bf329e53",
+   "official_grade": 43,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0x0fea9026313c8942e880cd881a69392607b9e3c6",
+   "predicted_score": 27,
+   "input_hash": "0x32e18d584b278e8d713a04ae127b86e232750a9868f0cdb05a5ca05836a5e93b",
+   "report_digest": "0x256457eea1ccfa2e37f955ec9742348532f1674264fcf3ced2ab84b74ead2abc",
+   "official_grade": 46,
+   "final_result": "Fail"
+  },
+  {
+   "student": "0x6b2cf0a00df42b1c645755e01817b3d52025244d",
+   "predicted_score": 37,
+   "input_hash": "0x1fcac346490d2865a149d2d27a6591f4ef4e214bc56b73e8d4903b8d60ab8476",
+   "report_digest": "0xc8c057c87ee8505b9ee52f8cdd07d58ea6e34c59cdaa1ffd100c40c6cf67e7df",
+   "official_grade": 66,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0x26fbeadbe21df3364b3e6feb186a0832dcfd3357",
+   "predicted_score": 36,
+   "input_hash": "0xae03b0b345894df38d2669babe6f9c8a44baa08346754656f53e1837772ecca9",
+   "report_digest": "0x3ff65069e84a54945a0af73a4692fdba9c4476dd957c8916a42757ce0b8207b7",
+   "official_grade": 68,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0xa65526622a1c184940ef31e4e9e0dbde720a7ec3",
+   "predicted_score": 62,
+   "input_hash": "0x7d0b8571d0e84f21e2eeb9c74fc85206ec905f94bd3352ab60de7eb5bb634f56",
+   "report_digest": "0x7beb8904ee9d657e7bc5ba1cdfdd0ebab44b2f60e86e4efffda6df82ee7310b9",
+   "official_grade": 67,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0x6e7f9a9257c3be433e0b6aac4166947a29e16dd1",
+   "predicted_score": 62,
+   "input_hash": "0x738d1d6a25d74da7a4553e9649e9bb7eea3dc89e872402656fc81c2d7d739d1a",
+   "report_digest": "0x7671e3a11853ed16972fe1cb2d9f29942a0ff2801034f15b4efb0b2b325c4505",
+   "official_grade": 77,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0xa15f4dcbaa1509b523285164702929825193d1fe",
+   "predicted_score": 27,
+   "input_hash": "0x266be01a8d8a10beea345e1c1d80331a43c985815c152d866b9b9b9aff76c116",
+   "report_digest": "0xe7601f575405762358c07a8f3ca39c0a3ee8b4e8022a1828f43604a4f5d0a559",
+   "official_grade": 69,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0xa31f6be5d9dc3adc589c037871b29cf8198ecf62",
+   "predicted_score": 84,
+   "input_hash": "0x5c3888c23410c2f6006ce16b2a64c53e126c04d7d49da9d6c8051bdf15fc5f68",
+   "report_digest": "0x4304e00b4de0d5a5ce28338bedb7b4687819d740aa2a07a6d6324e806fcad471",
+   "official_grade": 77,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0x6d12892148f9acf7e3d9d4de6a0401f419ec0437",
+   "predicted_score": 64,
+   "input_hash": "0xd289fa0dd954d5453acf0fdadfcb85d1b3a9d0665c3bcb459635c6dde1c62162",
+   "report_digest": "0x77038ff4eda6b27a4f2266db161442c48926c336cb0f98870a5fc0d893cc4fef",
+   "official_grade": 74,
+   "final_result": "Withdrawn"
+  },
+  {
+   "student": "0xd9a85ff70e7141c0fa535e6a6641428ee8db7446",
+   "predicted_score": 3,
+   "input_hash": "0x9919b65058ca09efcc1e5e7251884f4f2f0059f8d7d32dcd683ce46ea0cc0dd0",
+   "report_digest": "0xcf1e1aea85a9519c9488778ab5db09cc6acd6c5a36987bbcb040d92af933ab44",
+   "official_grade": 67,
+   "final_result": "Fail"
+  },
+  {
+   "student": "0xc6920c084d97676c78290b08b4ef85bc8f9f2f4d",
+   "predicted_score": 66,
+   "input_hash": "0x35ecf6d83a782e3c14c2822b3e7f1b9c31e40d5b0944c2665e5450904d63198b",
+   "report_digest": "0xfb4bf1e9cf0b112bdb797ddf41f78574d628fe78c032236d94d63d89611e753e",
+   "official_grade": 81,
+   "final_result": "Distinction"
+  },
+  {
+   "student": "0x3c476698c0fa65af55326462079fff8b945948e0",
+   "predicted_score": 70,
+   "input_hash": "0x7e091ffb7694f428e29cc17450baecab4299ed8c25225701f6494497bb7c1b90",
+   "report_digest": "0xb4e484dbb318e5bfcac9bf6e197e8c8739ed28c9440776bf8c466376bfb1142f",
+   "official_grade": 48,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0x77bca26ee6d070845e81e4c981800675a3cd10ec",
+   "predicted_score": 3,
+   "input_hash": "0x8a3c8c40de78d017bbdc14284389341d67dedb2fd0b0237aff99d3ac44a1ad2b",
+   "report_digest": "0x1940f2ef27eb96da2805760efaa065a68e2d390193e4f686bb7186bb62c245d1",
+   "official_grade": 44,
+   "final_result": "Withdrawn"
+  },
+  {
+   "student": "0x2fe081ba43335275d30524ee2881a9cd5d8e05f4",
+   "predicted_score": 80,
+   "input_hash": "0x4889e9742ae4a8d0902e474154e62efa51d553ee454809f9c052d3c32a2a21cd",
+   "report_digest": "0xb9c63d2191db9c733932e26a960a29346804ab66426f59e99e9e193d972f7574",
+   "official_grade": 52,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0x5b0596977b20d58845433ca38b776eab42c4af7d",
+   "predicted_score": 0,
+   "input_hash": "0xcb4dfe46202a3b0afb565ba096772b775daa59c778686becc34f38fb1a91fb29",
+   "report_digest": "0x5888d129002dee019819ff51ec07514796f65ecf7825e9c4850d50f860b1a68f",
+   "official_grade": 0,
+   "final_result": "Fail"
+  },
+  {
+   "student": "0xdd6cd0afc84b689787a34ff23981dbe71dda021b",
+   "predicted_score": 49,
+   "input_hash": "0x755c070ebab18b6c27d33be87b5b745001b142403c33bab3c3a024675fa0d3d9",
+   "report_digest": "0x5abaa1f234cd7b99dee069041a21566f948ce3a60145933270f19ce3f3fbcb54",
+   "official_grade": 71,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0x8ef7aae7e573330829b26fd423862a6dae34c147",
+   "predicted_score": 2,
+   "input_hash": "0x84e2a8e9a1d086179e4e4887e15d99c36bf58a0ef6bab78609a1604eebbe3bcb",
+   "report_digest": "0xede6ac03352141f114f60df4d9ae961b3fd76ec9f0d95e9f4b0a9a0ad2c98f2b",
+   "official_grade": 0,
+   "final_result": "Withdrawn"
+  },
+  {
+   "student": "0x410338339ee91ef66ded0bdb81f24c4642122583",
+   "predicted_score": 72,
+   "input_hash": "0xd152cfda1cf86b7dc53833a585c538e7d6035780f9e1611ccda5d42448f62be6",
+   "report_digest": "0x46feca857599db21590ad96bf22aa4e34f3f318998324cb8787a1f6c60b23d03",
+   "official_grade": 49,
+   "final_result": "Fail"
+  },
+  {
+   "student": "0x30baa83d596a0224b1ffed78915d43b056ba552e",
+   "predicted_score": 57,
+   "input_hash": "0xa7f786de2f01e00c48129dfb53ac3a33aa0a4dce1d12dae106cc62e7945c6a72",
+   "report_digest": "0x6fb6e26733ce70528c3bad7a9214a4f94e17b01cac1b0c54b66fc0626747ed6b",
+   "official_grade": 70,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0xb1d1634f99743e7b5bf0e13b2cc877f15e90b3fb",
+   "predicted_score": 67,
+   "input_hash": "0x1d2bbec146cd6b029117633bad60dfbf5dca42096f5d15f8ffa8599118e0dead",
+   "report_digest": "0xa698af048ebf237aba4f91340ff9e74555cc759d8bb2a7f3243b36334af25088",
+   "official_grade": 87,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0xe8323a2ab70ac1d2040cf63079d6f6cd44b274ed",
+   "predicted_score": 75,
+   "input_hash": "0xc11099f9c55f78d1de8259c8e6247ae5ffa4c617ea190b6869a114eeb3fbad4a",
+   "report_digest": "0x3fa093cd951c7fb2dbe2f2b4b61f1d4f34645bb6dd00b5f3ed59bd5d0259c2f1",
+   "official_grade": 68,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0x0868f6e14ce70defefe6db98717040d77186c14f",
+   "predicted_score": 82,
+   "input_hash": "0xa0ddf832535440962734eabf04373c8b3c1493ab9beb262f0a3cf770f7da7d3d",
+   "report_digest": "0x865bc7e9359e9175b9377a56e23a56cc19d52fabda8a2181797377370537c276",
+   "official_grade": 86,
+   "final_result": "Distinction"
+  },
+  {
+   "student": "0xbb5eccc2336ed90d7a06884852ee2daeec6e371c",
+   "predicted_score": 36,
+   "input_hash": "0xcb5bb561e6be117541821167175d06efa1d751545eed043d91179b8a1b8293f6",
+   "report_digest": "0xa5326bcc38c152debe765a554ab93d25d1fa4bb5364f7caa1d9d88319b02a638",
+   "official_grade": 80,
+   "final_result": "Pass"
+  },
+  {
+   "student": "0xdc5106d1c3cd9c02fd13c0b4584375d4296d481c",
+   "predicted_score": 97,
+   "input_hash": "0x7ad3d7edee09f50e7ef33907d8c1c88701785f7968e959ad915f0db4c102fa0a",
+   "report_digest": "0xd989381fcd7a4725fb5938de5d3046ec2b38c3dfa3df039942b1bee85f2d93b0",
+   "official_grade": 60,
+   "final_result": "Pass"
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "source": {
+  "course": "BBB-2014J",
+  "model_hash": "0x2f2daf69feacb87a9cf9f648bb4d2318cc19ab84e3c6528a2e88c104d7c82a33",
+  "n_records": 30,
+  "n_grade_ge_threshold": 28,
+  "scores_min_max": [
+   0,
+   97
+  ]
+ },
+ "V2b": {
+  "first": {
+   "gas": 122715.2,
+   "bytes": 196,
+   "calldata_gas": 2617.2,
+   "exec_gas": 99098
+  },
+  "grade": {
+   "gas": 31952.8,
+   "bytes": 100,
+   "calldata_gas": 1082.8,
+   "exec_gas": 9870
+  },
+  "issue": {
+   "gas": 63026.57142857143,
+   "bytes": 68,
+   "calldata_gas": 943.5714285714286,
+   "exec_gas": 41083
+  },
+  "issue_blocked_below_threshold": 2
+ },
+ "observer_V2b_scores_recovered": 30,
+ "observer_V2b_exact_matches": 30,
+ "D2": {
+  "pred_batch": {
+   "gas": 126285,
+   "bytes": 132,
+   "calldata_gas": 1740,
+   "exec_gas": 103545
+  },
+  "verify_ok": 30,
+  "honest_challenge_reverted": true,
+  "close_course": {
+   "gas": 30201,
+   "bytes": 36,
+   "calldata_gas": 576,
+   "exec_gas": 8625
+  },
+  "grade": {
+   "gas": 51209.8,
+   "bytes": 100,
+   "calldata_gas": 1082.8,
+   "exec_gas": 29127
+  },
+  "issue": {
+   "gas": 34503.57142857143,
+   "bytes": 68,
+   "calldata_gas": 943.5714285714286,
+   "exec_gas": 12560
+  }
+ },
+ "D2-att": {
+  "pred_batch": {
+   "gas": 126285,
+   "bytes": 132,
+   "calldata_gas": 1740,
+   "exec_gas": 103545
+  },
+  "registrar_check_ok": true,
+  "registrar_check_reasons": [],
+  "verify_before_accept": 0,
+  "accept": {
+   "gas": 51474,
+   "bytes": 36,
+   "calldata_gas": 204,
+   "exec_gas": 30270
+  },
+  "verify_ok": 30,
+  "honest_challenge_reverted": true,
+  "close_course": {
+   "gas": 30201,
+   "bytes": 36,
+   "calldata_gas": 576,
+   "exec_gas": 8625
+  },
+  "grade": {
+   "gas": 51209.8,
+   "bytes": 100,
+   "calldata_gas": 1082.8,
+   "exec_gas": 29127
+  },
+  "issue": {
+   "gas": 34503.57142857143,
+   "bytes": 68,
+   "calldata_gas": 943.5714285714286,
+   "exec_gas": 12560
+  }
+ },
+ "comparison_gas_real_vs_synthetic": {
+  "V2b first": {
+   "real": 122715.2,
+   "synthetic": 122713.6,
+   "diff": 1.5999999999912689,
+   "diff_pct": 0.0013038489621308713
+  },
+  "V2b grade": {
+   "real": 31952.8,
+   "synthetic": 31952.4,
+   "diff": 0.3999999999978172,
+   "diff_pct": 0.0012518621449242318
+  },
+  "V2b issue": {
+   "real": 63026.57142857143,
+   "synthetic": 63025.4,
+   "diff": 1.1714285714260768,
+   "diff_pct": 0.001858661065901046
+  },
+  "D2 batch": {
+   "real": 126285,
+   "synthetic": 126285,
+   "diff": 0,
+   "diff_pct": 0.0
+  },
+  "D2 closeCourse": {
+   "real": 30201,
+   "synthetic": 30201,
+   "diff": 0,
+   "diff_pct": 0.0
+  },
+  "D2 grade": {
+   "real": 51209.8,
+   "synthetic": 51210.6,
+   "diff": -0.7999999999956344,
+   "diff_pct": -0.0015621765806161925
+  },
+  "D2 issue": {
+   "real": 34503.57142857143,
+   "synthetic": 34503.6,
+   "diff": -0.028571428571012802,
+   "diff_pct": -8.28070942482384e-05
+  },
+  "D2-att batch": {
+   "real": 126285,
+   "synthetic": 126285,
+   "diff": 0,
+   "diff_pct": 0.0
+  },
+  "D2-att acceptBatch": {
+   "real": 51474,
+   "synthetic": 51474,
+   "diff": 0,
+   "diff_pct": 0.0
+  }
+ }
+}
