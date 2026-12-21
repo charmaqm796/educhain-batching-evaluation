@@ -1,0 +1,15 @@
+{
+ "V2b": {
+  "students": 100,
+  "predicted_scores_recovered_in_clear": 100
+ },
+ "D1": {
+  "students": 100,
+  "predicted_scores_recovered_in_clear": 0
+ },
+ "D2": {
+  "students": 100,
+  "predicted_scores_recovered_in_clear": 0
+ },
+ "note": "Salted leaves: the observer sees only the root. Without the salt, a leaf could be brute-forced over the 101 possible scores only if the observer also knew student, course, model, input and report hashes."
+}

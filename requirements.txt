@@ -1,0 +1,7 @@
+# Python 3.13 ; versions used for every result in results/
+web3==8.0.0
+eth-tester==0.14.0b1
+py-evm==0.12.1b1
+eth-hash==0.8.0
+eth-utils==6.0.0
+pycryptodome==3.24.1

@@ -1,0 +1,196 @@
+{
+ "status": "NEW experiment (STSE study), measured 2026-12-21",
+ "batch_sizes": [
+  1,
+  10,
+  100,
+  1000
+ ],
+ "reps": 5,
+ "D1": {
+  "deployment": 842273,
+  "prediction_batch": {
+   "1": {
+    "tx_mean": 126169.8,
+    "tx_min": 126153,
+    "tx_max": 126177
+   },
+   "10": {
+    "tx_mean": 126174.6,
+    "tx_min": 126165,
+    "tx_max": 126177
+   },
+   "100": {
+    "tx_mean": 126174.6,
+    "tx_min": 126165,
+    "tx_max": 126177
+   },
+   "1000": {
+    "tx_mean": 126189,
+    "tx_min": 126189,
+    "tx_max": 126189
+   }
+  },
+  "verify_prediction": {
+   "1": {
+    "proof_len": 0,
+    "proof_bytes": 0,
+    "gas_if_in_tx": 36597
+   },
+   "10": {
+    "proof_len": 4,
+    "proof_bytes": 128,
+    "gas_if_in_tx": 38680
+   },
+   "100": {
+    "proof_len": 7,
+    "proof_bytes": 224,
+    "gas_if_in_tx": 40203
+   },
+   "1000": {
+    "proof_len": 10,
+    "proof_bytes": 320,
+    "gas_if_in_tx": 41739
+   }
+  },
+  "challenge": {},
+  "credential_batch": {
+   "1": {
+    "tx_mean": 103170
+   },
+   "10": {
+    "tx_mean": 103165.2
+   },
+   "100": {
+    "tx_mean": 103167.6
+   },
+   "1000": {
+    "tx_mean": 103179.6
+   }
+  },
+  "verify_credential": {
+   "1": {
+    "proof_len": 0,
+    "gas_if_in_tx": 36621
+   },
+   "10": {
+    "proof_len": 4,
+    "gas_if_in_tx": 38656
+   },
+   "100": {
+    "proof_len": 7,
+    "gas_if_in_tx": 40179
+   },
+   "1000": {
+    "proof_len": 10,
+    "gas_if_in_tx": 41751
+   }
+  },
+  "revoke_credential": 47294
+ },
+ "D2": {
+  "deployment": 1223466,
+  "prediction_batch": {
+   "1": {
+    "tx_mean": 126282.6,
+    "tx_min": 126273,
+    "tx_max": 126285
+   },
+   "10": {
+    "tx_mean": 126285,
+    "tx_min": 126285,
+    "tx_max": 126285
+   },
+   "100": {
+    "tx_mean": 126285,
+    "tx_min": 126285,
+    "tx_max": 126285
+   },
+   "1000": {
+    "tx_mean": 126297,
+    "tx_min": 126297,
+    "tx_max": 126297
+   }
+  },
+  "verify_prediction": {
+   "1": {
+    "proof_len": 0,
+    "proof_bytes": 0,
+    "gas_if_in_tx": 36621
+   },
+   "10": {
+    "proof_len": 4,
+    "proof_bytes": 128,
+    "gas_if_in_tx": 38680
+   },
+   "100": {
+    "proof_len": 7,
+    "proof_bytes": 224,
+    "gas_if_in_tx": 40215
+   },
+   "1000": {
+    "proof_len": 10,
+    "proof_bytes": 320,
+    "gas_if_in_tx": 41727
+   }
+  },
+  "challenge": {
+   "1": {
+    "proof_len": 0,
+    "tx": 57448
+   },
+   "10": {
+    "proof_len": 4,
+    "tx": 60637
+   },
+   "100": {
+    "proof_len": 7,
+    "tx": 63086
+   },
+   "1000": {
+    "proof_len": 10,
+    "tx": 65479
+   }
+  },
+  "close_course_once": 30201,
+  "grade": 51209.4,
+  "issue": 34502.4,
+  "revoke": 31418.4,
+  "verify_credential_gas_if_in_tx": 37089.4
+ },
+ "V2b": {
+  "lifecycle": 269342.4,
+  "deployment": 950360,
+  "first": 122702.4,
+  "refresh": 51660.6,
+  "grade": 31953.2,
+  "issue": 63026.2
+ },
+ "lifecycle_per_student": {
+  "1": {
+   "V2b": 269342.4,
+   "D1": 355509.6,
+   "D2": 338277.00000000006
+  },
+  "10": {
+   "V2b": 269342.4,
+   "D1": 35551.44,
+   "D2": 110968.79999999999
+  },
+  "100": {
+   "V2b": 269342.4,
+   "D1": 3555.1680000000006,
+   "D2": 88237.5
+  },
+  "1000": {
+   "V2b": 269342.4,
+   "D1": 355.5576,
+   "D2": 85964.394
+  }
+ },
+ "observer": {
+  "V2b": "predicted score and official grade in clear (calldata and storage) for every student",
+  "D1": "only Merkle roots and batch sizes; no score, grade or student address",
+  "D2": "only Merkle roots for predictions; official grade and student address in clear (credential phase)"
+ }
+}

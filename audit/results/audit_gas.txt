@@ -1,0 +1,7 @@
+V2b life cycle from raw: 269342.4 min/max [269302, 269350]
+N=   1: D1 355,509.6 (+31.99%)  D2 338,277.0 (+25.59%)  D2+close/N 368,478.0
+N=  10: D1 35,551.4 (-86.80%)  D2 110,968.8 (-58.80%)  D2+close/N 113,988.9
+N= 100: D1 3,555.2 (-98.68%)  D2 88,237.5 (-67.24%)  D2+close/N 88,539.5
+N=1000: D1 355.6 (-99.87%)  D2 85,964.4 (-68.08%)  D2+close/N 85,994.6
+Batch tx gas by slots stored: {'4 slots (as measured)': 126285, '1 slot (root only, rest in event)': 59619, '0 slot (event only)': 37414}
+Off-chain Python time (ms): {10: {'build_ms': 0.17, 'all_proofs_ms': 0.02}, 100: {'build_ms': 1.48, 'all_proofs_ms': 0.13}, 1000: {'build_ms': 13.95, 'all_proofs_ms': 1.64}}

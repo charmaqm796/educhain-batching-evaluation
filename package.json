@@ -1,0 +1,6 @@
+{
+  "name": "educhain-stse-experiments",
+  "private": true,
+  "description": "Compiler pin for the EduChain STSE 2027 experiments",
+  "dependencies": { "solc": "0.8.24" }
+}

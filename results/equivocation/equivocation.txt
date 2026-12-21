@@ -1,0 +1,7 @@
+EduChainHybridFixed    hidden leaf breaks a rule (score 1030)           undetected on-chain: True  (receipt ok True, hidden ok True)
+EduChainHybridFixed    hidden leaf is valid-looking (score 95 vs 40)    undetected on-chain: True  (receipt ok True, hidden ok True)
+EduChainHybridLean     hidden leaf breaks a rule (score 1030)           undetected on-chain: True  (receipt ok True, hidden ok True)
+EduChainHybridLean     hidden leaf is valid-looking (score 95 vs 40)    undetected on-chain: True  (receipt ok True, hidden ok True)
+EduChainHybridAttested engine delivers all openings (incl. hidden)      blocked: True  reasons: ['R2 duplicate leaves for 1 student(s)', 'R3 1 leaf/leaves break a contract rule', 'R4 declared count 7 != 8 leaves']
+EduChainHybridAttested engine hides the extra leaf from the registrar   blocked: True  reasons: ['R1 root mismatch: delivered openings do not produce the on-chain root']
+EduChainHybridAttested honest batch: check ok True, verifies before accept False, after True, engine cannot accept True, acceptBatch 51,462 gas

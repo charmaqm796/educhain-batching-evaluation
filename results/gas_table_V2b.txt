@@ -1,0 +1,10 @@
+VM: PragueVM  compiler: 0.8.24+commit.e11b9ed9.Emscripten.clang
+Deployment                       tx    950,360
+Authorise AI engine              tx     47,854  exec     26,282
+Configure course (once)          tx     71,443  exec     49,087
+Record evaluation (first)        tx    122,702  exec     99,098
+Record evaluation (refresh)      tx     51,661  exec     28,055
+Record official grade            tx     31,953  exec      9,870
+Issue credential                 tx     63,026  exec     41,083
+Revoke credential                tx     31,667  exec      9,724
+Life cycle per student (tx)      tx    269,342

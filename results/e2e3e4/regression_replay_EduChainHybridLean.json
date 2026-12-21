@@ -1,0 +1,10 @@
+{
+ "contract": "EduChainHybridLean",
+ "checks": {
+  "engine de-authorised after valid challenge": true,
+  "replay of the old challenge reverts": true,
+  "re-authorised engine stays authorised": true,
+  "re-authorised engine can submit a new batch": true
+ },
+ "all_pass": true
+}

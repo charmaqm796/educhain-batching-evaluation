@@ -1,0 +1,683 @@
+{
+ "status": "NEW experiments E2/E3/E4 (STSE study), measured 2026-12-21; contracts never mixed",
+ "contracts": {
+  "V2b": "EduChainCredentialsV2b",
+  "D1": "EduChainBatch",
+  "D2": "EduChainHybridFixed",
+  "D2-lean": "EduChainHybridLean"
+ },
+ "config": {
+  "N": [
+   10,
+   100,
+   1000
+  ],
+  "k": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "S_sampled_students": 30,
+  "reps": 3,
+  "seed": 2026,
+  "solc": "0.8.24 optimizer 200 paris",
+  "evm": "py-evm 0.12.1b1 PragueVM via web3 8.0.0 EthereumTesterProvider"
+ },
+ "formulas": "(per student, transaction gas G, calldata bytes B):\n  V2b     G = first + (k-1) * refresh + grade + issue        (mean over S sampled students)\n  D1      G = (k * predBatch + credBatch) / N\n  D2, D2-lean\n          G = (k * predBatch + closeCourse) / N + grade + issue\n  B uses the same formulas with calldata bytes instead of gas.\n  Transactions per student: V2b k+2 ; D1 (k+1)/N ; D2 (k+1)/N + 2.\n  Calldata bytes exclude the transaction envelope (nonce, gas fields, signature): the number of\n  transactions per student shows how many envelopes each design pays for.\n  Every batch type gets one warm-up transaction first, so that the one-off zero-to-non-zero write\n  of its counter is excluded from the steady-state mean (as in bench_designs.py).\nGas decomposition of every transaction (EIP-2028 calldata pricing, as in the EduChain paper):\n  calldata gas = 4 * zero bytes + 16 * non-zero bytes\n  execution gas = tx gas - 21,000 - calldata gas\nPer-student grade and issue are measured on S = 30 students of the cohort (their gas does not\ndepend on N); batch transactions are measured REPS = 3 times per (N, k) and averaged.",
+ "raw": {
+  "V2b": {
+   "per_tx": {
+    "first": {
+     "gas": 122713.6,
+     "bytes": 196,
+     "calldata_gas": 2615.6,
+     "exec_gas": 99098
+    },
+    "refresh": {
+     "gas": 51671,
+     "bytes": 196,
+     "calldata_gas": 2616,
+     "exec_gas": 28055
+    },
+    "grade": {
+     "gas": 31952.4,
+     "bytes": 100,
+     "calldata_gas": 1082.4,
+     "exec_gas": 9870
+    },
+    "issue": {
+     "gas": 63025.4,
+     "bytes": 68,
+     "calldata_gas": 942.4,
+     "exec_gas": 41083
+    }
+   }
+  },
+  "D1": {
+   "pred_batch": {
+    "10": {
+     "gas": 126177,
+     "bytes": 132,
+     "calldata_gas": 1740,
+     "exec_gas": 103437
+    },
+    "100": {
+     "gas": 126173,
+     "bytes": 132,
+     "calldata_gas": 1736,
+     "exec_gas": 103437
+    },
+    "1000": {
+     "gas": 126189,
+     "bytes": 132,
+     "calldata_gas": 1752,
+     "exec_gas": 103437
+    }
+   },
+   "cred_batch": {
+    "10": {
+     "gas": 103170,
+     "bytes": 100,
+     "calldata_gas": 1228,
+     "exec_gas": 80942
+    },
+    "100": {
+     "gas": 103166,
+     "bytes": 100,
+     "calldata_gas": 1224,
+     "exec_gas": 80942
+    },
+    "1000": {
+     "gas": 103182,
+     "bytes": 100,
+     "calldata_gas": 1240,
+     "exec_gas": 80942
+    }
+   }
+  },
+  "D2": {
+   "pred_batch": {
+    "10": {
+     "gas": 126285,
+     "bytes": 132,
+     "calldata_gas": 1740,
+     "exec_gas": 103545
+    },
+    "100": {
+     "gas": 126285,
+     "bytes": 132,
+     "calldata_gas": 1740,
+     "exec_gas": 103545
+    },
+    "1000": {
+     "gas": 126297,
+     "bytes": 132,
+     "calldata_gas": 1752,
+     "exec_gas": 103545
+    }
+   },
+   "cred_batch": {},
+   "close_course": {
+    "gas": 30201,
+    "bytes": 36,
+    "calldata_gas": 576,
+    "exec_gas": 8625
+   },
+   "grade": {
+    "gas": 51210.6,
+    "bytes": 100,
+    "calldata_gas": 1083.6,
+    "exec_gas": 29127
+   },
+   "issue": {
+    "gas": 34503.6,
+    "bytes": 68,
+    "calldata_gas": 943.6,
+    "exec_gas": 12560
+   }
+  },
+  "D2-lean": {
+   "pred_batch": {
+    "10": {
+     "gas": 60063,
+     "bytes": 132,
+     "calldata_gas": 1740,
+     "exec_gas": 37323
+    },
+    "100": {
+     "gas": 60059,
+     "bytes": 132,
+     "calldata_gas": 1736,
+     "exec_gas": 37323
+    },
+    "1000": {
+     "gas": 60075,
+     "bytes": 132,
+     "calldata_gas": 1752,
+     "exec_gas": 37323
+    }
+   },
+   "cred_batch": {},
+   "close_course": {
+    "gas": 30223,
+    "bytes": 36,
+    "calldata_gas": 576,
+    "exec_gas": 8647
+   },
+   "grade": {
+    "gas": 51210.6,
+    "bytes": 100,
+    "calldata_gas": 1083.6,
+    "exec_gas": 29127
+   },
+   "issue": {
+    "gas": 34481.6,
+    "bytes": 68,
+    "calldata_gas": 943.6,
+    "exec_gas": 12538
+   }
+  }
+ },
+ "lifecycle_per_student": {
+  "k=1,N=10": {
+   "V2b": {
+    "gas": 217691.4,
+    "bytes": 364,
+    "calldata_gas": 4640.4,
+    "exec_gas": 150051,
+    "tx_per_student": 3
+   },
+   "D1": {
+    "gas": 22934.7,
+    "bytes": 23.2,
+    "calldata_gas": 296.8,
+    "exec_gas": 18437.9,
+    "tx_per_student": 0.2,
+    "gas_vs_V2b_pct": -89.46458151309606,
+    "bytes_vs_V2b_pct": -93.62637362637362
+   },
+   "D2": {
+    "gas": 101362.79999999999,
+    "bytes": 184.8,
+    "calldata_gas": 2258.7999999999997,
+    "exec_gas": 52904.0,
+    "tx_per_student": 2.2,
+    "gas_vs_V2b_pct": -53.437388890879475,
+    "bytes_vs_V2b_pct": -49.23076923076922
+   },
+   "D2-lean": {
+    "gas": 94720.79999999999,
+    "bytes": 184.8,
+    "calldata_gas": 2258.7999999999997,
+    "exec_gas": 46262.0,
+    "tx_per_student": 2.2,
+    "gas_vs_V2b_pct": -56.48849701917486,
+    "bytes_vs_V2b_pct": -49.23076923076922
+   }
+  },
+  "k=1,N=100": {
+   "V2b": {
+    "gas": 217691.4,
+    "bytes": 364,
+    "calldata_gas": 4640.4,
+    "exec_gas": 150051,
+    "tx_per_student": 3
+   },
+   "D1": {
+    "gas": 2293.39,
+    "bytes": 2.32,
+    "calldata_gas": 29.6,
+    "exec_gas": 1843.79,
+    "tx_per_student": 0.02,
+    "gas_vs_V2b_pct": -98.94649490057944,
+    "bytes_vs_V2b_pct": -99.36263736263736
+   },
+   "D2": {
+    "gas": 87279.06,
+    "bytes": 169.68,
+    "calldata_gas": 2050.36,
+    "exec_gas": 42808.7,
+    "tx_per_student": 2.02,
+    "gas_vs_V2b_pct": -59.9069784107227,
+    "bytes_vs_V2b_pct": -53.38461538461539
+   },
+   "D2-lean": {
+    "gas": 86595.01999999999,
+    "bytes": 169.68,
+    "calldata_gas": 2050.3199999999997,
+    "exec_gas": 42124.7,
+    "tx_per_student": 2.02,
+    "gas_vs_V2b_pct": -60.22120304247205,
+    "bytes_vs_V2b_pct": -53.38461538461539
+   }
+  },
+  "k=1,N=1000": {
+   "V2b": {
+    "gas": 217691.4,
+    "bytes": 364,
+    "calldata_gas": 4640.4,
+    "exec_gas": 150051,
+    "tx_per_student": 3
+   },
+   "D1": {
+    "gas": 229.371,
+    "bytes": 0.232,
+    "calldata_gas": 2.992,
+    "exec_gas": 184.379,
+    "tx_per_student": 0.002,
+    "gas_vs_V2b_pct": -99.89463479035001,
+    "bytes_vs_V2b_pct": -99.93626373626373
+   },
+   "D2": {
+    "gas": 85870.698,
+    "bytes": 168.168,
+    "calldata_gas": 2029.5279999999998,
+    "exec_gas": 41799.17,
+    "tx_per_student": 2.002,
+    "gas_vs_V2b_pct": -60.553931850316545,
+    "bytes_vs_V2b_pct": -53.800000000000004
+   },
+   "D2-lean": {
+    "gas": 85782.49799999999,
+    "bytes": 168.168,
+    "calldata_gas": 2029.5279999999998,
+    "exec_gas": 41710.97,
+    "tx_per_student": 2.002,
+    "gas_vs_V2b_pct": -60.59444792031289,
+    "bytes_vs_V2b_pct": -53.800000000000004
+   }
+  },
+  "k=2,N=10": {
+   "V2b": {
+    "gas": 269362.4,
+    "bytes": 560,
+    "calldata_gas": 7256.4,
+    "exec_gas": 178106,
+    "tx_per_student": 4
+   },
+   "D1": {
+    "gas": 35552.4,
+    "bytes": 36.4,
+    "calldata_gas": 470.8,
+    "exec_gas": 28781.6,
+    "tx_per_student": 0.3,
+    "gas_vs_V2b_pct": -86.80127590190762,
+    "bytes_vs_V2b_pct": -93.5
+   },
+   "D2": {
+    "gas": 113991.29999999999,
+    "bytes": 198.0,
+    "calldata_gas": 2432.7999999999997,
+    "exec_gas": 63258.5,
+    "tx_per_student": 2.3,
+    "gas_vs_V2b_pct": -57.68106461777889,
+    "bytes_vs_V2b_pct": -64.64285714285714
+   },
+   "D2-lean": {
+    "gas": 100727.1,
+    "bytes": 198.0,
+    "calldata_gas": 2432.7999999999997,
+    "exec_gas": 49994.3,
+    "tx_per_student": 2.3,
+    "gas_vs_V2b_pct": -62.60535991660306,
+    "bytes_vs_V2b_pct": -64.64285714285714
+   }
+  },
+  "k=2,N=100": {
+   "V2b": {
+    "gas": 269362.4,
+    "bytes": 560,
+    "calldata_gas": 7256.4,
+    "exec_gas": 178106,
+    "tx_per_student": 4
+   },
+   "D1": {
+    "gas": 3555.12,
+    "bytes": 3.64,
+    "calldata_gas": 46.96,
+    "exec_gas": 2878.16,
+    "tx_per_student": 0.03,
+    "gas_vs_V2b_pct": -98.68017213983838,
+    "bytes_vs_V2b_pct": -99.35000000000001
+   },
+   "D2": {
+    "gas": 88541.91,
+    "bytes": 171.0,
+    "calldata_gas": 2067.7599999999998,
+    "exec_gas": 43844.15,
+    "tx_per_student": 2.03,
+    "gas_vs_V2b_pct": -67.12907592150947,
+    "bytes_vs_V2b_pct": -69.46428571428571
+   },
+   "D2-lean": {
+    "gas": 87195.61,
+    "bytes": 171.0,
+    "calldata_gas": 2067.68,
+    "exec_gas": 42497.93,
+    "tx_per_student": 2.03,
+    "gas_vs_V2b_pct": -67.62888584301298,
+    "bytes_vs_V2b_pct": -69.46428571428571
+   }
+  },
+  "k=2,N=1000": {
+   "V2b": {
+    "gas": 269362.4,
+    "bytes": 560,
+    "calldata_gas": 7256.4,
+    "exec_gas": 178106,
+    "tx_per_student": 4
+   },
+   "D1": {
+    "gas": 355.56,
+    "bytes": 0.364,
+    "calldata_gas": 4.744,
+    "exec_gas": 287.816,
+    "tx_per_student": 0.003,
+    "gas_vs_V2b_pct": -99.8679993941248,
+    "bytes_vs_V2b_pct": -99.935
+   },
+   "D2": {
+    "gas": 85996.995,
+    "bytes": 168.3,
+    "calldata_gas": 2031.2799999999997,
+    "exec_gas": 41902.715,
+    "tx_per_student": 2.003,
+    "gas_vs_V2b_pct": -68.073868141953,
+    "bytes_vs_V2b_pct": -69.94642857142857
+   },
+   "D2-lean": {
+    "gas": 85842.573,
+    "bytes": 168.3,
+    "calldata_gas": 2031.2799999999997,
+    "exec_gas": 41748.293000000005,
+    "tx_per_student": 2.003,
+    "gas_vs_V2b_pct": -68.13119685598288,
+    "bytes_vs_V2b_pct": -69.94642857142857
+   }
+  },
+  "k=3,N=10": {
+   "V2b": {
+    "gas": 321033.4,
+    "bytes": 756,
+    "calldata_gas": 9872.4,
+    "exec_gas": 206161,
+    "tx_per_student": 5
+   },
+   "D1": {
+    "gas": 48170.1,
+    "bytes": 49.6,
+    "calldata_gas": 644.8,
+    "exec_gas": 39125.3,
+    "tx_per_student": 0.4,
+    "gas_vs_V2b_pct": -84.99529955450117,
+    "bytes_vs_V2b_pct": -93.43915343915343
+   },
+   "D2": {
+    "gas": 126619.79999999999,
+    "bytes": 211.2,
+    "calldata_gas": 2606.7999999999997,
+    "exec_gas": 73613.0,
+    "tx_per_student": 2.4,
+    "gas_vs_V2b_pct": -60.55868330211125,
+    "bytes_vs_V2b_pct": -72.06349206349206
+   },
+   "D2-lean": {
+    "gas": 106733.4,
+    "bytes": 211.2,
+    "calldata_gas": 2606.7999999999997,
+    "exec_gas": 53726.6,
+    "tx_per_student": 2.4,
+    "gas_vs_V2b_pct": -66.75317895271957,
+    "bytes_vs_V2b_pct": -72.06349206349206
+   }
+  },
+  "k=3,N=100": {
+   "V2b": {
+    "gas": 321033.4,
+    "bytes": 756,
+    "calldata_gas": 9872.4,
+    "exec_gas": 206161,
+    "tx_per_student": 5
+   },
+   "D1": {
+    "gas": 4816.85,
+    "bytes": 4.96,
+    "calldata_gas": 64.32,
+    "exec_gas": 3912.53,
+    "tx_per_student": 0.04,
+    "gas_vs_V2b_pct": -98.49957979450113,
+    "bytes_vs_V2b_pct": -99.34391534391534
+   },
+   "D2": {
+    "gas": 89804.76,
+    "bytes": 172.32,
+    "calldata_gas": 2085.16,
+    "exec_gas": 44879.6,
+    "tx_per_student": 2.04,
+    "gas_vs_V2b_pct": -72.02634990627143,
+    "bytes_vs_V2b_pct": -77.20634920634922
+   },
+   "D2-lean": {
+    "gas": 87796.2,
+    "bytes": 172.32,
+    "calldata_gas": 2085.04,
+    "exec_gas": 42871.16,
+    "tx_per_student": 2.04,
+    "gas_vs_V2b_pct": -72.65200443318359,
+    "bytes_vs_V2b_pct": -77.20634920634922
+   }
+  },
+  "k=3,N=1000": {
+   "V2b": {
+    "gas": 321033.4,
+    "bytes": 756,
+    "calldata_gas": 9872.4,
+    "exec_gas": 206161,
+    "tx_per_student": 5
+   },
+   "D1": {
+    "gas": 481.749,
+    "bytes": 0.496,
+    "calldata_gas": 6.496,
+    "exec_gas": 391.253,
+    "tx_per_student": 0.004,
+    "gas_vs_V2b_pct": -99.84993804382971,
+    "bytes_vs_V2b_pct": -99.93439153439154
+   },
+   "D2": {
+    "gas": 86123.29199999999,
+    "bytes": 168.43200000000002,
+    "calldata_gas": 2033.0320000000002,
+    "exec_gas": 42006.259999999995,
+    "tx_per_student": 2.004,
+    "gas_vs_V2b_pct": -73.17310535290098,
+    "bytes_vs_V2b_pct": -77.72063492063492
+   },
+   "D2-lean": {
+    "gas": 85902.64799999999,
+    "bytes": 168.43200000000002,
+    "calldata_gas": 2033.0320000000002,
+    "exec_gas": 41785.616,
+    "tx_per_student": 2.004,
+    "gas_vs_V2b_pct": -73.24183465022644,
+    "bytes_vs_V2b_pct": -77.72063492063492
+   }
+  },
+  "k=4,N=10": {
+   "V2b": {
+    "gas": 372704.4,
+    "bytes": 952,
+    "calldata_gas": 12488.4,
+    "exec_gas": 234216,
+    "tx_per_student": 6
+   },
+   "D1": {
+    "gas": 60787.8,
+    "bytes": 62.8,
+    "calldata_gas": 818.8,
+    "exec_gas": 49469.0,
+    "tx_per_student": 0.5,
+    "gas_vs_V2b_pct": -83.69007717644331,
+    "bytes_vs_V2b_pct": -93.40336134453781
+   },
+   "D2": {
+    "gas": 139248.3,
+    "bytes": 224.4,
+    "calldata_gas": 2780.7999999999997,
+    "exec_gas": 83967.5,
+    "tx_per_student": 2.5,
+    "gas_vs_V2b_pct": -62.63840727396832,
+    "bytes_vs_V2b_pct": -76.42857142857142
+   },
+   "D2-lean": {
+    "gas": 112739.70000000001,
+    "bytes": 224.4,
+    "calldata_gas": 2780.7999999999997,
+    "exec_gas": 57458.9,
+    "tx_per_student": 2.5,
+    "gas_vs_V2b_pct": -69.7509071532292,
+    "bytes_vs_V2b_pct": -76.42857142857142
+   }
+  },
+  "k=4,N=100": {
+   "V2b": {
+    "gas": 372704.4,
+    "bytes": 952,
+    "calldata_gas": 12488.4,
+    "exec_gas": 234216,
+    "tx_per_student": 6
+   },
+   "D1": {
+    "gas": 6078.58,
+    "bytes": 6.28,
+    "calldata_gas": 81.68,
+    "exec_gas": 4946.9,
+    "tx_per_student": 0.05,
+    "gas_vs_V2b_pct": -98.36906137947392,
+    "bytes_vs_V2b_pct": -99.34033613445378
+   },
+   "D2": {
+    "gas": 91067.60999999999,
+    "bytes": 173.64,
+    "calldata_gas": 2102.56,
+    "exec_gas": 45915.05,
+    "tx_per_student": 2.05,
+    "gas_vs_V2b_pct": -75.56572715535422,
+    "bytes_vs_V2b_pct": -81.76050420168067
+   },
+   "D2-lean": {
+    "gas": 88396.79000000001,
+    "bytes": 173.64,
+    "calldata_gas": 2102.4,
+    "exec_gas": 43244.39,
+    "tx_per_student": 2.05,
+    "gas_vs_V2b_pct": -76.28233259387332,
+    "bytes_vs_V2b_pct": -81.76050420168067
+   }
+  },
+  "k=4,N=1000": {
+   "V2b": {
+    "gas": 372704.4,
+    "bytes": 952,
+    "calldata_gas": 12488.4,
+    "exec_gas": 234216,
+    "tx_per_student": 6
+   },
+   "D1": {
+    "gas": 607.938,
+    "bytes": 0.628,
+    "calldata_gas": 8.248,
+    "exec_gas": 494.69,
+    "tx_per_student": 0.005,
+    "gas_vs_V2b_pct": -99.83688467321555,
+    "bytes_vs_V2b_pct": -99.93403361344538
+   },
+   "D2": {
+    "gas": 86249.589,
+    "bytes": 168.564,
+    "calldata_gas": 2034.784,
+    "exec_gas": 42109.805,
+    "tx_per_student": 2.005,
+    "gas_vs_V2b_pct": -76.85844626465371,
+    "bytes_vs_V2b_pct": -82.2936974789916
+   },
+   "D2-lean": {
+    "gas": 85962.723,
+    "bytes": 168.564,
+    "calldata_gas": 2034.784,
+    "exec_gas": 41822.939,
+    "tx_per_student": 2.005,
+    "gas_vs_V2b_pct": -76.9354150366886,
+    "bytes_vs_V2b_pct": -82.2936974789916
+   }
+  }
+ },
+ "challenge": {
+  "D2": {
+   "10": {
+    "gas": 60661,
+    "bytes": 452,
+    "calldata_gas": 5600,
+    "exec_gas": 34061
+   },
+   "100": {
+    "gas": 63078,
+    "bytes": 548,
+    "calldata_gas": 7148,
+    "exec_gas": 34930
+   },
+   "1000": {
+    "gas": 65503,
+    "bytes": 644,
+    "calldata_gas": 8684,
+    "exec_gas": 35819
+   }
+  },
+  "D2-lean": {
+   "10": {
+    "gas": 61351,
+    "bytes": 580,
+    "calldata_gas": 7504,
+    "exec_gas": 32847
+   },
+   "100": {
+    "gas": 63764,
+    "bytes": 676,
+    "calldata_gas": 9028,
+    "exec_gas": 33736
+   },
+   "1000": {
+    "gas": 66187,
+    "bytes": 772,
+    "calldata_gas": 10552,
+    "exec_gas": 34635
+   }
+  }
+ },
+ "challenge_reveals": {
+  "D2": {
+   "id": 0,
+   "student": "0xA93F30537AE483604Dc5ccE5403250EF32B72015",
+   "course": "d1c375868f844d9db81c9d632e8f25a594f946260a44d0fd928ad5a33f03dc7f",
+   "score": 1030,
+   "modelHash": "191185346d2996711dd761c502ee7036b7bbf81137b5ba67ab29c6b6f57570a9",
+   "inputHash": "455663805925e17b8893895346d4d4828001a99a4f7e0ae3dc121a445a48e08a",
+   "reportHash": "f1a8f622f5c1215b19ab7c9b1a570f85557a7c83e9ce2d93ab81969989d07402",
+   "salt": "29ca9fee9a52e8471c221da0b7449c49c44e91d1a02eec996f96a3c050ec134b",
+   "proof_hashes_revealed": 4
+  },
+  "D2-lean": {
+   "id": 0,
+   "b": "{'root': b'W\\n<v\\xfa\\xa0\\xef\\xa7\\x9b\\xf1G\\xd3\\xf3D\\xdf\\x0f\\x0ck\\xdd\\x1b[\\x8cm_\\xa4gu\\x03 \\xb7\\xe3\\xeb', 'course': b'\\xd1\\xc3u\\x86\\x8f\\x84M\\x9d\\xb8\\x1c\\x9dc.\\x8f%\\xa5\\x94\\xf9F&\\nD\\xd0\\xfd\\x92\\x8a\\xd5\\xa3?\\x03\\xdc\\x7f', 'modelHash': b'\\x19\\x11\\x854m)\\x96q\\x1d\\xd7a\\xc5\\x02\\xeep6\\xb7\\xbb\\xf8\\x117\\xb5\\xbag\\xab)\\xc6\\xb6\\xf5up\\xa9', 'engine': '0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF'}",
+   "student": "0xC0E299f0443559e696129A21096B0b5575126A9E",
+   "course": "d1c375868f844d9db81c9d632e8f25a594f946260a44d0fd928ad5a33f03dc7f",
+   "score": 1030,
+   "modelHash": "191185346d2996711dd761c502ee7036b7bbf81137b5ba67ab29c6b6f57570a9",
+   "inputHash": "ad0a8f0268eb5b769d31630eb4f9f9e644e59fe5c4283e56befa0a63f23f7199",
+   "reportHash": "685e4fc8abb1fe57bc8399985c6b23aee7eb7f9eb02b81c2bbeee12911a66f45",
+   "salt": "7b5629bcca7f40e226e61a01cc29fbaed7cb32ff48bb6c436dbe1ea10ae15b40",
+   "proof_hashes_revealed": 4
+  }
+ }
+}

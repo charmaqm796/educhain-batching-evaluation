@@ -1,0 +1,5 @@
+PASS  engine de-authorised after valid challenge
+FAIL  replay of the old challenge reverts
+FAIL  re-authorised engine stays authorised
+FAIL  re-authorised engine can submit a new batch
+EduChainHybrid REGRESSION FAIL

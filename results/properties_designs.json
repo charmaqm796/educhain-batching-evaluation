@@ -1,0 +1,309 @@
+{
+ "status": "NEW experiment (STSE study), 2026-12-21",
+ "results": [
+  {
+   "design": "D1",
+   "n": 1,
+   "goal": "G1",
+   "property": "Only authorised engines submit",
+   "outcome": "enforced",
+   "evidence": "NotAIEngine"
+  },
+  {
+   "design": "D1",
+   "n": 2,
+   "goal": "G1",
+   "property": "Only the approved model hash is accepted",
+   "outcome": "audit-only",
+   "evidence": "declared model checked per batch (ModelNotApproved); a leaf with another model inside a valid batch is accepted (no revert)"
+  },
+  {
+   "design": "D1",
+   "n": 3,
+   "goal": "G1",
+   "property": "Scores bounded to [0, 100]",
+   "outcome": "audit-only",
+   "evidence": "leaf with score 1030 accepted"
+  },
+  {
+   "design": "D1",
+   "n": 4,
+   "goal": "G1",
+   "property": "Unknown or inactive course rejected",
+   "outcome": "enforced",
+   "evidence": "CourseInactive, CourseInactive"
+  },
+  {
+   "design": "D1",
+   "n": 5,
+   "goal": "G1",
+   "property": "Revoked engine can no longer submit",
+   "outcome": "enforced",
+   "evidence": "NotAIEngine"
+  },
+  {
+   "design": "D1",
+   "n": 6,
+   "goal": "G2",
+   "property": "Engine address stored for each prediction",
+   "outcome": "holds",
+   "evidence": "stored once per batch"
+  },
+  {
+   "design": "D1",
+   "n": 7,
+   "goal": "G3",
+   "property": "No credential without official grade",
+   "outcome": "enforced",
+   "evidence": "engine cannot issue: NotAdmin; grade is inside each credential leaf"
+  },
+  {
+   "design": "D1",
+   "n": 8,
+   "goal": "G3",
+   "property": "Only the registrar enters grades",
+   "outcome": "enforced",
+   "evidence": "NotAdmin"
+  },
+  {
+   "design": "D1",
+   "n": 9,
+   "goal": "G3",
+   "property": "Threshold read from storage, not from the call",
+   "outcome": "audit-only",
+   "evidence": "credential leaf with grade 0 (threshold 40) accepted and verifies"
+  },
+  {
+   "design": "D1",
+   "n": 10,
+   "goal": "G4",
+   "property": "Record frozen after grading",
+   "outcome": "audit-only",
+   "evidence": "new prediction (score 5) accepted after issuance; append-only: old leaf still verifies (True), nothing overwritten"
+  },
+  {
+   "design": "D1",
+   "n": 11,
+   "goal": "G4",
+   "property": "Record frozen after issuance",
+   "outcome": "audit-only",
+   "evidence": "new prediction (score 5) accepted after issuance; append-only: old leaf still verifies (True), nothing overwritten"
+  },
+  {
+   "design": "D1",
+   "n": 12,
+   "goal": "G5",
+   "property": "No duplicate issuance",
+   "outcome": "audit-only",
+   "evidence": "two credentials for the same student both verify"
+  },
+  {
+   "design": "D1",
+   "n": 13,
+   "goal": "G5",
+   "property": "Credential hash recomputable from state",
+   "outcome": "holds",
+   "evidence": "leaf recomputed from the holder's opening + proof"
+  },
+  {
+   "design": "D1",
+   "n": 14,
+   "goal": "G5",
+   "property": "Genuine credential verifies",
+   "outcome": "holds",
+   "evidence": "Merkle proof, 3 siblings"
+  },
+  {
+   "design": "D1",
+   "n": 15,
+   "goal": "G5",
+   "property": "Forged hash rejected",
+   "outcome": "holds",
+   "evidence": ""
+  },
+  {
+   "design": "D1",
+   "n": 16,
+   "goal": "G5",
+   "property": "Revoked credential no longer verifies",
+   "outcome": "holds",
+   "evidence": "revocation list keyed by leaf"
+  },
+  {
+   "design": "D1",
+   "n": 17,
+   "goal": "G6",
+   "property": "Two-step admin transfer",
+   "outcome": "holds",
+   "evidence": ""
+  },
+  {
+   "design": "D1",
+   "n": 18,
+   "goal": "G6",
+   "property": "Pending admin cannot act before accepting",
+   "outcome": "enforced",
+   "evidence": "NotAdmin"
+  },
+  {
+   "design": "D2",
+   "n": 1,
+   "goal": "G1",
+   "property": "Only authorised engines submit",
+   "outcome": "enforced",
+   "evidence": "NotAIEngine"
+  },
+  {
+   "design": "D2",
+   "n": 2,
+   "goal": "G1",
+   "property": "Only the approved model hash is accepted",
+   "outcome": "challengeable",
+   "evidence": "declared model checked per batch (ModelNotApproved); leaf-level: accepted; wrong model proven by third party (reason 2, 60,979 gas) -> batch invalid, engine de-authorised"
+  },
+  {
+   "design": "D2",
+   "n": 3,
+   "goal": "G1",
+   "property": "Scores bounded to [0, 100]",
+   "outcome": "challengeable",
+   "evidence": "accepted; score 1030 proven by third party (reason 1, 58,862 gas) -> batch invalid, engine de-authorised"
+  },
+  {
+   "design": "D2",
+   "n": 4,
+   "goal": "G1",
+   "property": "Unknown or inactive course rejected",
+   "outcome": "enforced",
+   "evidence": "CourseInactive, CourseInactive"
+  },
+  {
+   "design": "D2",
+   "n": 5,
+   "goal": "G1",
+   "property": "Revoked engine can no longer submit",
+   "outcome": "enforced",
+   "evidence": "NotAIEngine"
+  },
+  {
+   "design": "D2",
+   "n": 6,
+   "goal": "G2",
+   "property": "Engine address stored for each prediction",
+   "outcome": "holds",
+   "evidence": "stored once per batch"
+  },
+  {
+   "design": "D2",
+   "n": 7,
+   "goal": "G3",
+   "property": "No credential without official grade",
+   "outcome": "enforced",
+   "evidence": "BadState"
+  },
+  {
+   "design": "D2",
+   "n": 8,
+   "goal": "G3",
+   "property": "Only the registrar enters grades",
+   "outcome": "enforced",
+   "evidence": "NotAdmin"
+  },
+  {
+   "design": "D2",
+   "n": 9,
+   "goal": "G3",
+   "property": "Threshold read from storage, not from the call",
+   "outcome": "enforced",
+   "evidence": "BelowThreshold"
+  },
+  {
+   "design": "D2",
+   "n": 10,
+   "goal": "G4",
+   "property": "Record frozen after grading",
+   "outcome": "enforced",
+   "evidence": "CourseClosed"
+  },
+  {
+   "design": "D2",
+   "n": 11,
+   "goal": "G4",
+   "property": "Record frozen after issuance",
+   "outcome": "enforced",
+   "evidence": "CourseClosed, BadState"
+  },
+  {
+   "design": "D2",
+   "n": 12,
+   "goal": "G5",
+   "property": "No duplicate issuance",
+   "outcome": "enforced",
+   "evidence": "BadState"
+  },
+  {
+   "design": "D2",
+   "n": 13,
+   "goal": "G5",
+   "property": "Credential hash recomputable from state",
+   "outcome": "holds",
+   "evidence": ""
+  },
+  {
+   "design": "D2",
+   "n": 14,
+   "goal": "G5",
+   "property": "Genuine credential verifies",
+   "outcome": "holds",
+   "evidence": ""
+  },
+  {
+   "design": "D2",
+   "n": 15,
+   "goal": "G5",
+   "property": "Forged hash rejected",
+   "outcome": "holds",
+   "evidence": ""
+  },
+  {
+   "design": "D2",
+   "n": 16,
+   "goal": "G5",
+   "property": "Revoked credential no longer verifies",
+   "outcome": "holds",
+   "evidence": ""
+  },
+  {
+   "design": "D2",
+   "n": 17,
+   "goal": "G6",
+   "property": "Two-step admin transfer",
+   "outcome": "holds",
+   "evidence": ""
+  },
+  {
+   "design": "D2",
+   "n": 18,
+   "goal": "G6",
+   "property": "Pending admin cannot act before accepting",
+   "outcome": "enforced",
+   "evidence": "NotAdmin"
+  },
+  {
+   "design": "D2",
+   "n": 19,
+   "goal": "--",
+   "property": "Honest leaf cannot be challenged (no false penalty)",
+   "outcome": "holds",
+   "evidence": "NoViolation"
+  },
+  {
+   "design": "D2",
+   "n": 20,
+   "goal": "--",
+   "property": "Forged opening not in the batch is rejected",
+   "outcome": "holds",
+   "evidence": "NotInBatch"
+  }
+ ]
+}

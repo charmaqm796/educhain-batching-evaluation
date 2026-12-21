@@ -1,0 +1,51 @@
+Per-transaction measurements (means): gas = tx gas; exec = execution gas; cd = calldata gas; B = calldata bytes
+  V2b first    gas   122,714 exec    99,098 cd  2,616 B   196
+  V2b refresh  gas    51,671 exec    28,055 cd  2,616 B   196
+  V2b grade    gas    31,952 exec     9,870 cd  1,082 B   100
+  V2b issue    gas    63,025 exec    41,083 cd    942 B    68
+  D1      pred batch N=10   gas   126,177 exec   103,437 cd  1,740 B   132
+  D1      pred batch N=100  gas   126,173 exec   103,437 cd  1,736 B   132
+  D1      pred batch N=1000 gas   126,189 exec   103,437 cd  1,752 B   132
+  D1      cred batch N=10   gas   103,170 exec    80,942 cd  1,228 B   100
+  D1      cred batch N=100  gas   103,166 exec    80,942 cd  1,224 B   100
+  D1      cred batch N=1000 gas   103,182 exec    80,942 cd  1,240 B   100
+  D2      pred batch N=10   gas   126,285 exec   103,545 cd  1,740 B   132
+  D2      pred batch N=100  gas   126,285 exec   103,545 cd  1,740 B   132
+  D2      pred batch N=1000 gas   126,297 exec   103,545 cd  1,752 B   132
+  D2      close_course    gas    30,201 exec     8,625 cd    576 B    36
+  D2      grade           gas    51,211 exec    29,127 cd  1,084 B   100
+  D2      issue           gas    34,504 exec    12,560 cd    944 B    68
+  D2-lean pred batch N=10   gas    60,063 exec    37,323 cd  1,740 B   132
+  D2-lean pred batch N=100  gas    60,059 exec    37,323 cd  1,736 B   132
+  D2-lean pred batch N=1000 gas    60,075 exec    37,323 cd  1,752 B   132
+  D2-lean close_course    gas    30,223 exec     8,647 cd    576 B    36
+  D2-lean grade           gas    51,211 exec    29,127 cd  1,084 B   100
+  D2-lean issue           gas    34,482 exec    12,538 cd    944 B    68
+
+Life cycle per student, k = 1 prediction(s)  [tx gas | calldata bytes | change vs V2b]
+  N=10   V2b  217,691 |   364 B  D1   22,935 (-89.5%) |  23.2 B (-93.6%)  D2  101,363 (-53.4%) | 184.8 B (-49.2%)  D2-lean   94,721 (-56.5%) | 184.8 B (-49.2%)
+  N=100  V2b  217,691 |   364 B  D1    2,293 (-98.9%) |   2.3 B (-99.4%)  D2   87,279 (-59.9%) | 169.7 B (-53.4%)  D2-lean   86,595 (-60.2%) | 169.7 B (-53.4%)
+  N=1000 V2b  217,691 |   364 B  D1      229 (-99.9%) |   0.2 B (-99.9%)  D2   85,871 (-60.6%) | 168.2 B (-53.8%)  D2-lean   85,782 (-60.6%) | 168.2 B (-53.8%)
+
+Life cycle per student, k = 2 prediction(s)  [tx gas | calldata bytes | change vs V2b]
+  N=10   V2b  269,362 |   560 B  D1   35,552 (-86.8%) |  36.4 B (-93.5%)  D2  113,991 (-57.7%) | 198.0 B (-64.6%)  D2-lean  100,727 (-62.6%) | 198.0 B (-64.6%)
+  N=100  V2b  269,362 |   560 B  D1    3,555 (-98.7%) |   3.6 B (-99.4%)  D2   88,542 (-67.1%) | 171.0 B (-69.5%)  D2-lean   87,196 (-67.6%) | 171.0 B (-69.5%)
+  N=1000 V2b  269,362 |   560 B  D1      356 (-99.9%) |   0.4 B (-99.9%)  D2   85,997 (-68.1%) | 168.3 B (-69.9%)  D2-lean   85,843 (-68.1%) | 168.3 B (-69.9%)
+
+Life cycle per student, k = 3 prediction(s)  [tx gas | calldata bytes | change vs V2b]
+  N=10   V2b  321,033 |   756 B  D1   48,170 (-85.0%) |  49.6 B (-93.4%)  D2  126,620 (-60.6%) | 211.2 B (-72.1%)  D2-lean  106,733 (-66.8%) | 211.2 B (-72.1%)
+  N=100  V2b  321,033 |   756 B  D1    4,817 (-98.5%) |   5.0 B (-99.3%)  D2   89,805 (-72.0%) | 172.3 B (-77.2%)  D2-lean   87,796 (-72.7%) | 172.3 B (-77.2%)
+  N=1000 V2b  321,033 |   756 B  D1      482 (-99.8%) |   0.5 B (-99.9%)  D2   86,123 (-73.2%) | 168.4 B (-77.7%)  D2-lean   85,903 (-73.2%) | 168.4 B (-77.7%)
+
+Life cycle per student, k = 4 prediction(s)  [tx gas | calldata bytes | change vs V2b]
+  N=10   V2b  372,704 |   952 B  D1   60,788 (-83.7%) |  62.8 B (-93.4%)  D2  139,248 (-62.6%) | 224.4 B (-76.4%)  D2-lean  112,740 (-69.8%) | 224.4 B (-76.4%)
+  N=100  V2b  372,704 |   952 B  D1    6,079 (-98.4%) |   6.3 B (-99.3%)  D2   91,068 (-75.6%) | 173.6 B (-81.8%)  D2-lean   88,397 (-76.3%) | 173.6 B (-81.8%)
+  N=1000 V2b  372,704 |   952 B  D1      608 (-99.8%) |   0.6 B (-99.9%)  D2   86,250 (-76.9%) | 168.6 B (-82.3%)  D2-lean   85,963 (-76.9%) | 168.6 B (-82.3%)
+
+Challenge cost (worst-case path):
+  D2: N=10: 60,661 gas, 452 B, N=100: 63,078 gas, 548 B, N=1000: 65,503 gas, 644 B
+  D2-lean: N=10: 61,351 gas, 580 B, N=100: 63,764 gas, 676 B, N=1000: 66,187 gas, 772 B
+
+What a challenge makes public (decoded calldata, N = 10):
+  D2: id, student, course, score, modelHash, inputHash, reportHash, salt, proof_hashes_revealed
+  D2-lean: id, b, student, course, score, modelHash, inputHash, reportHash, salt, proof_hashes_revealed

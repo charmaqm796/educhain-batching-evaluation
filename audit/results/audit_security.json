@@ -1,0 +1,103 @@
+{
+ "proof_lengths": {
+  "10": {
+   "levels": 4,
+   "min": 2,
+   "mean": 3.6,
+   "max": 4,
+   "n_leaves_at_max": 8,
+   "verify_gas_min_path": 37645,
+   "verify_gas_max_path": 38668,
+   "all_leaves_verify_offchain": true
+  },
+  "100": {
+   "levels": 7,
+   "min": 4,
+   "mean": 6.88,
+   "max": 7,
+   "n_leaves_at_max": 96,
+   "verify_gas_min_path": 38668,
+   "verify_gas_max_path": 40203,
+   "all_leaves_verify_offchain": true
+  },
+  "1000": {
+   "levels": 10,
+   "min": 8,
+   "mean": 9.984,
+   "max": 10,
+   "n_leaves_at_max": 992,
+   "verify_gas_min_path": 40715,
+   "verify_gas_max_path": 41715,
+   "all_leaves_verify_offchain": true
+  }
+ },
+ "attacks": {
+  "A1_replay_same_batch": {
+   "first": "ok",
+   "second": "ok",
+   "second_emits_again": true
+  },
+  "A2_replay_after_reauthorisation": {
+   "result": "ok",
+   "engine_authorised_after": false
+  },
+  "A3_withholding": {
+   "batch_accepted": true,
+   "batch_valid_onchain": true,
+   "engine_still_authorised": true,
+   "note": "without the opening of leaf 7 nobody can call challengePrediction; the violation stays invisible"
+  },
+  "A4_student_with_valid_receipt": {
+   "own_receipt_verifies": true,
+   "challenge_with_own_opening": "NoViolation",
+   "note": "challengePrediction needs the opening of the faulty leaf itself; a student cannot prove a violation in another student's leaf (by construction of the function signature, not a measured property)"
+  },
+  "A5_count_misreport": {
+   "declared": 1000000,
+   "actual": 3,
+   "accepted": true,
+   "stored_count": 1000000
+  },
+  "A6_griefing_legit_batch": {
+   "honest_leaf": "NoViolation",
+   "forged_opening": "NotInBatch",
+   "wrong_batch_id": "UnknownBatch",
+   "batch_still_valid": true
+  },
+  "A7_front_running": "a copied challenge has the same effect; no reward exists, so front-running changes nothing",
+  "A8_finality": "no challenge window: a batch is valid immediately and can be invalidated at any later time"
+ },
+ "privacy": {
+  "challenge_reveals": {
+   "id": 0,
+   "student": "0xf64A8a005da9E06A21F15AFF360E369b0890e2Ff",
+   "course": "d1c375868f844d9db81c9d632e8f25a594f946260a44d0fd928ad5a33f03dc7f",
+   "score": 1030,
+   "modelHash": "191185346d2996711dd761c502ee7036b7bbf81137b5ba67ab29c6b6f57570a9",
+   "inputHash": "d476c098c5df87b63d8b05c960397105fe8a7579a2b3a8f17844804f88b5c4dc",
+   "reportHash": "437546c1a902a31685c650a1c34211433be82ca816d55f4a4c3c39cc4bcb3a2c",
+   "salt": "67cff12a2a5ed206f747c3ccd264de5628e0fbb35fbbae1590878e582b6ef87f"
+  },
+  "challenge_reveals_score_in_clear": true,
+  "course_id_dictionary_attack": {
+   "dictionary_size": 28,
+   "recovered": "BBB-2014J"
+  },
+  "metadata_visible_D2": [
+   "engine address per batch",
+   "course id (keccak of a guessable code)",
+   "batch size (declared)",
+   "timestamp and number of batches per course",
+   "student address and official grade at credential phase",
+   "who received a credential (and so, by absence, who did not)",
+   "full opening of any challenged leaf"
+  ],
+  "metadata_visible_D1": [
+   "engine address per batch",
+   "course id",
+   "batch size (declared)",
+   "timestamp and number of batches",
+   "number of credentials per batch (no student address)"
+  ]
+ }
+}

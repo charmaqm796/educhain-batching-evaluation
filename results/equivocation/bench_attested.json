@@ -1,0 +1,175 @@
+{
+ "status": "NEW experiment (peer-review M1), 2026-12-21",
+ "contract": "EduChainHybridAttested",
+ "raw": {
+  "pred_batch": {
+   "10": {
+    "gas": 126285,
+    "bytes": 132,
+    "calldata_gas": 1740,
+    "exec_gas": 103545
+   },
+   "100": {
+    "gas": 126285,
+    "bytes": 132,
+    "calldata_gas": 1740,
+    "exec_gas": 103545
+   },
+   "1000": {
+    "gas": 126297,
+    "bytes": 132,
+    "calldata_gas": 1752,
+    "exec_gas": 103545
+   }
+  },
+  "accept": {
+   "10": {
+    "gas": 51474,
+    "bytes": 36,
+    "calldata_gas": 204,
+    "exec_gas": 30270
+   },
+   "100": {
+    "gas": 51474,
+    "bytes": 36,
+    "calldata_gas": 204,
+    "exec_gas": 30270
+   },
+   "1000": {
+    "gas": 51474,
+    "bytes": 36,
+    "calldata_gas": 204,
+    "exec_gas": 30270
+   }
+  },
+  "close_course": {
+   "gas": 30201,
+   "bytes": 36,
+   "calldata_gas": 576,
+   "exec_gas": 8625
+  },
+  "grade": {
+   "gas": 51210.6,
+   "bytes": 100,
+   "calldata_gas": 1083.6,
+   "exec_gas": 29127
+  },
+  "issue": {
+   "gas": 34503.6,
+   "bytes": 68,
+   "calldata_gas": 943.6,
+   "exec_gas": 12560
+  }
+ },
+ "lifecycle": {
+  "k=1,N=10": {
+   "D2-att_gas": 106510.20000000001,
+   "D2-att_bytes": 188.4,
+   "D2_gas": 101362.79999999999,
+   "V2b_gas": 217691.4,
+   "D2-att_vs_V2b_pct": -51.0728489963315,
+   "D2-att_vs_D2_pct": 5.0781943671643015,
+   "tx_per_student": 2.3
+  },
+  "k=1,N=100": {
+   "D2-att_gas": 87793.79999999999,
+   "D2-att_bytes": 170.04000000000002,
+   "D2_gas": 87279.06,
+   "V2b_gas": 217691.4,
+   "D2-att_vs_V2b_pct": -59.6705244212679,
+   "D2-att_vs_D2_pct": 0.5897634552892717,
+   "tx_per_student": 2.03
+  },
+  "k=1,N=1000": {
+   "D2-att_gas": 85922.17199999999,
+   "D2-att_bytes": 168.204,
+   "D2_gas": 85870.698,
+   "V2b_gas": 217691.4,
+   "D2-att_vs_V2b_pct": -60.530286451371076,
+   "D2-att_vs_D2_pct": 0.059943614293178626,
+   "tx_per_student": 2.003
+  },
+  "k=2,N=10": {
+   "D2-att_gas": 124286.1,
+   "D2-att_bytes": 205.2,
+   "D2_gas": 113991.29999999999,
+   "V2b_gas": 269362.4,
+   "D2-att_vs_V2b_pct": -53.859150349120746,
+   "D2-att_vs_D2_pct": 9.031215540133353,
+   "tx_per_student": 2.5
+  },
+  "k=2,N=100": {
+   "D2-att_gas": 89571.39,
+   "D2-att_bytes": 171.72,
+   "D2_gas": 88541.91,
+   "V2b_gas": 269362.4,
+   "D2-att_vs_V2b_pct": -66.74688449464365,
+   "D2-att_vs_D2_pct": 1.1627036281462555,
+   "tx_per_student": 2.05
+  },
+  "k=2,N=1000": {
+   "D2-att_gas": 86099.943,
+   "D2-att_bytes": 168.372,
+   "D2_gas": 85996.995,
+   "V2b_gas": 269362.4,
+   "D2-att_vs_V2b_pct": -68.03564899926641,
+   "D2-att_vs_D2_pct": 0.11971115967481794,
+   "tx_per_student": 2.005
+  },
+  "k=3,N=10": {
+   "D2-att_gas": 142062.0,
+   "D2-att_bytes": 222.0,
+   "D2_gas": 126619.79999999999,
+   "V2b_gas": 321033.4,
+   "D2-att_vs_V2b_pct": -55.74852959224803,
+   "D2-att_vs_D2_pct": 12.195722943804999,
+   "tx_per_student": 2.7
+  },
+  "k=3,N=100": {
+   "D2-att_gas": 91348.98,
+   "D2-att_bytes": 173.4,
+   "D2_gas": 89804.76,
+   "V2b_gas": 321033.4,
+   "D2-att_vs_V2b_pct": -71.54533453528511,
+   "D2-att_vs_D2_pct": 1.7195302342548402,
+   "tx_per_student": 2.07
+  },
+  "k=3,N=1000": {
+   "D2-att_gas": 86277.714,
+   "D2-att_bytes": 168.54000000000002,
+   "D2_gas": 86123.29199999999,
+   "V2b_gas": 321033.4,
+   "D2-att_vs_V2b_pct": -73.12500381580233,
+   "D2-att_vs_D2_pct": 0.17930341074283707,
+   "tx_per_student": 2.007
+  },
+  "k=4,N=10": {
+   "D2-att_gas": 159837.9,
+   "D2-att_bytes": 238.8,
+   "D2_gas": 139248.3,
+   "V2b_gas": 372704.4,
+   "D2-att_vs_V2b_pct": -57.11402924140418,
+   "D2-att_vs_D2_pct": 14.786248736968432,
+   "tx_per_student": 2.9
+  },
+  "k=4,N=100": {
+   "D2-att_gas": 93126.57,
+   "D2-att_bytes": 175.07999999999998,
+   "D2_gas": 91067.60999999999,
+   "V2b_gas": 372704.4,
+   "D2-att_vs_V2b_pct": -75.0132893520978,
+   "D2-att_vs_D2_pct": 2.26091362230767,
+   "tx_per_student": 2.09
+  },
+  "k=4,N=1000": {
+   "D2-att_gas": 86455.485,
+   "D2-att_bytes": 168.708,
+   "D2_gas": 86249.589,
+   "V2b_gas": 372704.4,
+   "D2-att_vs_V2b_pct": -76.80320248432805,
+   "D2-att_vs_D2_pct": 0.23872113755811775,
+   "tx_per_student": 2.009
+  }
+ },
+ "formula": "G_att = (k*(predBatch + acceptBatch) + closeCourse)/N + grade + issue"
+}

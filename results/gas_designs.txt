@@ -1,0 +1,17 @@
+Prediction batch (tx gas, mean): {'D1': {1: 126170, 10: 126175, 100: 126175, 1000: 126189}, 'D2': {1: 126283, 10: 126285, 100: 126285, 1000: 126297}}
+D1 credential batch: {1: 103170, 10: 103165, 100: 103168, 1000: 103180}
+D2 grade / issue / revoke: 51209 34502 31418  close once: 30201
+Deployment: 842273 1213102 950360
+
+Life cycle per student (tx gas)
+     N        V2b         D1         D2  D1 vs V2b  D2 vs V2b
+     1    269,342    355,510    338,277     +32.0%     +25.6%
+    10    269,342     35,551    110,969     -86.8%     -58.8%
+   100    269,342      3,555     88,238     -98.7%     -67.2%
+  1000    269,342        356     85,964     -99.9%     -68.1%
+
+Verification / challenge
+N=    1: proof  0 hashes (0 B), verifyPrediction 36,621 gas if in a tx, challenge 57,256 gas
+N=   10: proof  4 hashes (128 B), verifyPrediction 38,680 gas if in a tx, challenge 60,445 gas
+N=  100: proof  7 hashes (224 B), verifyPrediction 40,215 gas if in a tx, challenge 62,894 gas
+N= 1000: proof 10 hashes (320 B), verifyPrediction 41,727 gas if in a tx, challenge 65,287 gas

@@ -1,0 +1,77 @@
+{
+ "status": "NEW experiment (peer-review M1), 2026-12-21",
+ "results": {
+  "EduChainHybridFixed | hidden leaf breaks a rule (score 1030)": {
+   "student_receipt_verifies": true,
+   "hidden_leaf_verifies": true,
+   "engine_still_authorised": true,
+   "batch_still_valid": true,
+   "declared_count_vs_leaves": [
+    7,
+    8
+   ],
+   "attack_undetected_onchain": true
+  },
+  "EduChainHybridFixed | hidden leaf is valid-looking (score 95 vs 40)": {
+   "student_receipt_verifies": true,
+   "hidden_leaf_verifies": true,
+   "engine_still_authorised": true,
+   "batch_still_valid": true,
+   "declared_count_vs_leaves": [
+    7,
+    8
+   ],
+   "attack_undetected_onchain": true
+  },
+  "EduChainHybridLean | hidden leaf breaks a rule (score 1030)": {
+   "student_receipt_verifies": true,
+   "hidden_leaf_verifies": true,
+   "engine_still_authorised": true,
+   "batch_still_valid": true,
+   "declared_count_vs_leaves": [
+    7,
+    8
+   ],
+   "attack_undetected_onchain": true
+  },
+  "EduChainHybridLean | hidden leaf is valid-looking (score 95 vs 40)": {
+   "student_receipt_verifies": true,
+   "hidden_leaf_verifies": true,
+   "engine_still_authorised": true,
+   "batch_still_valid": true,
+   "declared_count_vs_leaves": [
+    7,
+    8
+   ],
+   "attack_undetected_onchain": true
+  },
+  "EduChainHybridAttested | engine delivers all openings (incl. hidden)": {
+   "registrar_accepts": false,
+   "reasons": [
+    "R2 duplicate leaves for 1 student(s)",
+    "R3 1 leaf/leaves break a contract rule",
+    "R4 declared count 7 != 8 leaves"
+   ],
+   "student_receipt_verifies": false,
+   "hidden_leaf_verifies": false,
+   "attack_blocked": true
+  },
+  "EduChainHybridAttested | engine hides the extra leaf from the registrar": {
+   "registrar_accepts": false,
+   "reasons": [
+    "R1 root mismatch: delivered openings do not produce the on-chain root"
+   ],
+   "student_receipt_verifies": false,
+   "hidden_leaf_verifies": false,
+   "attack_blocked": true
+  },
+  "EduChainHybridAttested | honest batch": {
+   "registrar_check_ok": true,
+   "verifies_before_accept": false,
+   "engine_cannot_accept": true,
+   "all_leaves_verify_after_accept": true,
+   "double_accept_refused": true,
+   "acceptBatch_gas": 51462
+  }
+ }
+}

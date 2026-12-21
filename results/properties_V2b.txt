@@ -1,0 +1,19 @@
+G1  PASS  Only authorised engines submit   NotAIEngine
+G1  PASS  Only the approved model hash is accepted   ModelNotApproved
+G1  PASS  Scores bounded to [0, 100]   ScoreOutOfRange
+G1  PASS  Unknown or inactive course rejected   CourseInactive,CourseInactive
+G1  PASS  Revoked engine can no longer submit   NotAIEngine
+G2  PASS  Engine address stored for each prediction   
+G3  PASS  No credential without official grade   BadState
+G3  PASS  Only the registrar enters grades   NotAdmin,NotAdmin
+G3  PASS  Threshold read from storage, not from the call   BelowThreshold
+G4  PASS  Record frozen after grading   BadState
+G4  PASS  Record frozen after issuance   BadState
+G5  PASS  No duplicate issuance   BadState
+G5  PASS  Credential hash recomputable from state   
+G5  PASS  Genuine credential verifies   
+G5  PASS  Forged hash rejected   
+G5  PASS  Revoked credential no longer verifies   
+G6  PASS  Two-step admin transfer   
+G6  PASS  Pending admin cannot act before accepting   NotAdmin
+EduChainCredentialsV2b: 18/18 properties hold

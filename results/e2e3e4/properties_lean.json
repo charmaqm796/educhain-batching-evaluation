@@ -1,0 +1,159 @@
+{
+ "status": "NEW experiment E4 (STSE study), 2026-12-21",
+ "results": [
+  {
+   "n": 1,
+   "goal": "G1",
+   "property": "Only authorised engines submit",
+   "outcome": "enforced",
+   "evidence": "NotAIEngine"
+  },
+  {
+   "n": 2,
+   "goal": "G1",
+   "property": "Only the approved model hash is accepted",
+   "outcome": "challengeable",
+   "evidence": "batch-level ModelNotApproved; leaf-level: accepted; wrong model proven by third party (59,752 gas) -> batch invalid, engine de-authorised"
+  },
+  {
+   "n": 3,
+   "goal": "G1",
+   "property": "Scores bounded to [0, 100]",
+   "outcome": "challengeable",
+   "evidence": "accepted; score 1030 proven by third party (59,754 gas) -> batch invalid, engine de-authorised"
+  },
+  {
+   "n": 4,
+   "goal": "G1",
+   "property": "Unknown or inactive course rejected",
+   "outcome": "enforced",
+   "evidence": "CourseInactive, CourseInactive"
+  },
+  {
+   "n": 5,
+   "goal": "G1",
+   "property": "Revoked engine can no longer submit",
+   "outcome": "enforced",
+   "evidence": "NotAIEngine"
+  },
+  {
+   "n": 6,
+   "goal": "G2",
+   "property": "Engine address committed for each prediction batch",
+   "outcome": "holds",
+   "evidence": "engine bound in batchCommit; a wrong engine makes verification fail"
+  },
+  {
+   "n": 7,
+   "goal": "G3",
+   "property": "No credential without official grade",
+   "outcome": "enforced",
+   "evidence": "BadState"
+  },
+  {
+   "n": 8,
+   "goal": "G3",
+   "property": "Only the registrar enters grades",
+   "outcome": "enforced",
+   "evidence": "NotAdmin"
+  },
+  {
+   "n": 9,
+   "goal": "G3",
+   "property": "Threshold read from storage, not from the call",
+   "outcome": "enforced",
+   "evidence": "BelowThreshold"
+  },
+  {
+   "n": 10,
+   "goal": "G4",
+   "property": "Record frozen after grading",
+   "outcome": "enforced",
+   "evidence": "CourseClosed"
+  },
+  {
+   "n": 11,
+   "goal": "G4",
+   "property": "Record frozen after issuance",
+   "outcome": "enforced",
+   "evidence": "CourseClosed, BadState"
+  },
+  {
+   "n": 12,
+   "goal": "G5",
+   "property": "No duplicate issuance",
+   "outcome": "enforced",
+   "evidence": "BadState"
+  },
+  {
+   "n": 13,
+   "goal": "G5",
+   "property": "Credential hash recomputable from state",
+   "outcome": "holds",
+   "evidence": ""
+  },
+  {
+   "n": 14,
+   "goal": "G5",
+   "property": "Genuine credential verifies",
+   "outcome": "holds",
+   "evidence": ""
+  },
+  {
+   "n": 15,
+   "goal": "G5",
+   "property": "Forged hash rejected",
+   "outcome": "holds",
+   "evidence": ""
+  },
+  {
+   "n": 16,
+   "goal": "G5",
+   "property": "Revoked credential no longer verifies",
+   "outcome": "holds",
+   "evidence": ""
+  },
+  {
+   "n": 17,
+   "goal": "G6",
+   "property": "Two-step admin transfer",
+   "outcome": "holds",
+   "evidence": ""
+  },
+  {
+   "n": 18,
+   "goal": "G6",
+   "property": "Pending admin cannot act before accepting",
+   "outcome": "enforced",
+   "evidence": "NotAdmin"
+  },
+  {
+   "n": 19,
+   "goal": "--",
+   "property": "Honest leaf cannot be challenged",
+   "outcome": "holds",
+   "evidence": "NoViolation"
+  },
+  {
+   "n": 20,
+   "goal": "--",
+   "property": "Forged opening not in the batch is rejected",
+   "outcome": "holds",
+   "evidence": "NotInBatch"
+  },
+  {
+   "n": 21,
+   "goal": "--",
+   "property": "Wrong batch data (e.g. framing another engine) is rejected",
+   "outcome": "holds",
+   "evidence": "WrongBatchData"
+  },
+  {
+   "n": 22,
+   "goal": "--",
+   "property": "Challenge replay rejected; re-authorised engine stays authorised",
+   "outcome": "holds",
+   "evidence": "AlreadyInvalid"
+  }
+ ]
+}
