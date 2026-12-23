@@ -16,7 +16,7 @@ is generated from the files in `results/` and `audit/results/`.
 
 | File | Design in the paper |
 |---|---|
-| `EduChainCredentialsV2b.sol` | **V2b**: per-student records, our implementation of the EduChain design (Charmaq et al., under review) |
+| `EduChainCredentialsV2b.sol` | **V2b**: per-student records. This is the per-record contract of the EduChain paper (Charmaq et al., under review): the same code is published as `EduChainCredentialsV2.sol` in [educhain-reproducibility](https://github.com/charmaqm796/educhain-reproducibility). Its header comment dates from when it was first written as a reimplementation of the EduChain specification; the code is left unchanged so that every gas figure here stays reproducible. |
 | `EduChainBatch.sol` | **D1**: pure Merkle batching of predictions and credentials |
 | `EduChainHybrid.sol` | First version of D2, kept to document the replay flaw (Sect. 4.3 and 6.2) |
 | `EduChainHybridFixed.sol` | **D2**: official hybrid implementation (replay-protected) |
