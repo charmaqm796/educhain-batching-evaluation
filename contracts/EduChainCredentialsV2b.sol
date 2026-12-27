@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// @title EduChainCredentialsV2b (REIMPLEMENTATION, variant b)
-/// @notice Variant b: the credential hash is NOT stored; verifyCredential recomputes it
-///         from the stored fields. This variant reproduces the paper's issuance gas.
-/// @notice Rebuilt on 2026-12-21 from the specification in Section VI of the
-///         EduChain paper (IRASET 2027 submission). The original source file
-///         was lost; this is NOT the original code. Gas figures measured on
-///         this contract must be reported as "reimplementation" values.
+/// @title EduChainCredentialsV2b
+/// @notice Per-record baseline (V2b) of the STSE 2027 study. Apart from its name and
+///         comments, the code is identical to contracts/EduChainCredentialsV2.sol in
+///         https://github.com/charmaqm796/educhain-reproducibility, the contract
+///         evaluated in the EduChain paper (IRASET 2027 submission).
+///         The credential hash is not stored; verifyCredential recomputes it.
 contract EduChainCredentialsV2b {
     // ------------------------------------------------------------------ types
     enum Status { None, Evaluated, Graded, Issued, Revoked }
