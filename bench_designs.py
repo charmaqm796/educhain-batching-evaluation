@@ -1,6 +1,6 @@
 """Gas benchmark of the three designs (NEW experiment for the STSE study).
 
-  V2b  per-record baseline (EduChain V2 reimplementation, variant b)
+   V2b  per-record baseline (EduChain V2, same code under another name)
   D1   pure Merkle batching (predictions and credentials)
   D2   hybrid (prediction batches + public challenge; per-student grade and credential)
 
