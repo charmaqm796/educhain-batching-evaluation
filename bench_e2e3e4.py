@@ -1,7 +1,7 @@
 """Experiments E2, E3, E4 (STSE study, 21/12/2026). Every number comes from a real transaction.
 
 Designs (each a separate contract; never mixed):
-  V2b       EduChainCredentialsV2b  per-student records (reimplemented EduChain baseline)
+  V2b       EduChainCredentialsV2b  per-student records (EduChain V2 baseline, same code)
   D1        EduChainBatch           pure Merkle batching
   D2        EduChainHybridFixed     OFFICIAL D2 (replay-protected), 4 storage slots per batch
   D2-lean   EduChainHybridLean      E4: same rules, 1 storage slot per batch
