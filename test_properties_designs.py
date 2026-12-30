@@ -108,9 +108,12 @@ e = Env("EduChainBatch"); e.tx(e.c.functions.setAIEngine(e.engine, False), e.adm
 record(D, 5, "G1", "Revoked engine can no longer submit", "enforced", e.pred_batch([e.opening()])[0])
 e = Env("EduChainBatch"); _, bid, _, _ = e.pred_batch([e.opening()])
 record(D, 6, "G2", "Engine address stored for each prediction", "holds" if e.c.functions.predictionBatches(bid).call()[3] == e.engine else "fails", "stored once per batch")
-e = Env("EduChainBatch")
-record(D, 7, "G3", "No credential without official grade", "enforced",
-       f"engine cannot issue: {e.reverts(e.c.functions.submitCredentialBatch(e.course, R(), 1), e.engine)}; grade is inside each credential leaf")
+# Same attacker as for V2b and D2: the registrar issues a credential although no official grade was recorded.
+e = Env("EduChainBatch"); leaf = M.credential_leaf(e.student, e.course, 85, R())
+err = e.reverts(e.c.functions.submitCredentialBatch(e.course, leaf, 1), e.admin)
+ok = err is None and e.c.functions.verifyCredential(0, leaf, []).call()
+record(D, 7, "G3", "No credential without official grade", "audit-only" if ok else "enforced",
+       "credential accepted and verifies although no official grade was recorded" if ok else err)
 record(D, 8, "G3", "Only the registrar enters grades", "enforced", e.reverts(e.c.functions.submitCredentialBatch(e.course, R(), 1), e.other))
 e = Env("EduChainBatch"); leaf = M.credential_leaf(e.student, e.course, 0, R()); root, lv = M.build([leaf])
 ok = e.reverts(e.c.functions.submitCredentialBatch(e.course, root, 1), e.admin) is None and e.c.functions.verifyCredential(0, leaf, []).call()
