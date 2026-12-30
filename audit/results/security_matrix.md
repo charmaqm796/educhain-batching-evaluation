@@ -6,7 +6,7 @@
 | 4 | G1 | Unknown or inactive course rejected | pass | enforced | enforced | CourseInactive / CourseInactive / CourseInactive / CourseClosed |
 | 5 | G1 | Revoked engine can no longer submit | pass | enforced | enforced | setAIEngine(false) / setAIEngine(false) / setAIEngine(false); also automatic after a proven violation |
 | 6 | G2 | Engine address stored for each prediction | pass | holds | holds | engine stored per record (+ hM, hx per record) / engine stored per batch; hM, hx only in off-chain opening / same as D1 |
-| 7 | G3 | No credential without official grade | pass | enforced | enforced | issueCredential requires Graded / only registrar submits credential batches / issueCredential requires Graded |
+| 7 | G3 | No credential without official grade | pass | audit-only | enforced | issueCredential requires Graded / none (only the registrar submits batches, but the grade is never checked) / issueCredential requires Graded |
 | 8 | G3 | Only the registrar enters grades | pass | enforced | enforced | onlyAdmin / onlyAdmin / onlyAdmin |
 | 9 | G3 | Threshold read from storage, not from the call | pass | audit-only | enforced | BelowThreshold, threshold from storage / none (grade inside leaf, never checked) / BelowThreshold |
 | 10 | G4 | Record frozen after grading | pass | audit-only | enforced | state machine: BadState / none (append-only, no freeze) / closeCourse -> CourseClosed |
