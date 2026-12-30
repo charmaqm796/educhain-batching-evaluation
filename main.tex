@@ -1,0 +1,328 @@
+% STSE 2027 -- Springer LNCS format. Compile twice with pdfLaTeX.
+\documentclass{llncs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\emergencystretch=1.5em
+\renewcommand{\labelitemi}{\textbullet}
+\pagestyle{plain}
+
+\begin{document}
+
+\title{What Survives Batching? A Property-Level Evaluation of Merkle-Based Anchoring for Auditable Educational Early-Warning Predictions}
+
+\author{Mohamed Charmaq\inst{1,}\textsuperscript{*} \and Tarik Baoufa\inst{1} \and Mohammed Kasri\inst{1,2} \and Abderrahim Beni-Hssane\inst{1}}
+
+\institute{LAROSERI Laboratory, Computer Science Department, Faculty of Sciences, University of Chouaib Doukkali, Route Ben Maachou, P.O. Box 20, 24000, El Jadida, Morocco \and
+Laboratory of Computer Systems Engineering, Mathematics and Applications (ISIMA), Higher National School of Artificial Intelligence and Data Sciences (ENSIASD), Ibn Zohr University, Taroudant, Morocco\\
+\textsuperscript{1*}\email{Charmaq.m796@ucd.ac.ma}\\
+\textsuperscript{*} Corresponding Author}
+
+\maketitle
+
+\begin{abstract}
+Anchoring every early-warning prediction about a student on a public blockchain makes it auditable, but it is costly and exposes the predicted risk. Merkle batching is the usual remedy, yet which guarantees it gives up is rarely measured. We evaluate, under identical conditions, three ways of anchoring AI early-warning predictions and academic credentials on Ethereum: per-student records (our earlier EduChain design), pure Merkle batching, and a hybrid that batches salted prediction commitments, keeps grades and credentials per student, and makes three rule violations provable on-chain. Of 18 executable security properties, pure batching enforces 5 and leaves 7 to off-chain audit; the hybrid enforces 10 and makes 2 conditionally challengeable. On a local EVM with synthetic commitments, the hybrid lowers per-student life-cycle gas by 76.9\,\% for cohorts of 1,000 with four predictions per student and hides predicted scores, but discloses any challenged record. We also report a replay flaw, an equivocation attack that evades the challenge, and a registrar-attestation fix.
+
+\keywords{Blockchain \and Merkle tree \and learning analytics \and early warning \and smart contracts \and gas cost \and privacy \and auditable AI}
+\end{abstract}
+
+\section{Introduction}
+
+Early-warning systems use learning-management logs to flag students at risk of failing or dropping out, giving tutors time to act. When such predictions influence how students are treated, institutions must later be able to show which model produced a prediction, from which input, and that the record was not altered. AI systems that evaluate learning outcomes are classified as high-risk under Annex III of the EU AI Act \cite{aiact}, which makes this kind of traceability a practical requirement rather than a research curiosity.
+
+In earlier work (EduChain; code and results in \cite{educhainrepo}) we anchored each prediction of an LSTM early-warning model on Ethereum as a per-student record with commitments to the model bundle and to the input vector, and issued credentials only from human-validated grades. Per-record anchoring has two costs. Every prediction is a transaction, so the cost grows with the number of students and with the prediction frequency; and the predicted score is written in clear on a public ledger, where a label such as ``at risk'' can stigmatise a student.
+
+Merkle batching, which commits many records through a single root, is the textbook answer to the first cost and, with salted leaves, a partial answer to the second. It is already used for academic credentials \cite{blockcerts,andrian2026,prashanth2026} and for AI decision logs \cite{karunarathne2026,gurpinar2026}. What is rarely measured is its price in \emph{guarantees}: a contract that only sees a root cannot check each record when written. This paper asks:
+
+\emph{When per-student on-chain anchoring of educational AI predictions is replaced by Merkle batching, which security guarantees are preserved, which become conditionally detectable, and which are lost, and at what cost and privacy benefit?}
+
+We answer with a comparative evaluation of three designs implemented in Solidity and tested under identical conditions. Our contributions are empirical; none of the mechanisms we use is new:
+
+\begin{itemize}
+\item a property-level comparison of three designs on the same 18 executable security properties, distinguishing preventive enforcement, verification, conditional challengeability and audit-only detection;
+\item a cost structure separating execution gas, calldata gas and calldata bytes as functions of cohort size $N$ and prediction frequency $k$ (E2, E3), with the storage share of batches (E4);
+\item a privacy analysis of what chain observers learn in each design, including the disclosure caused by a successful challenge;
+\item negative results: batching costs more than per-record anchoring for $N = 1$, withheld openings and equivocation escape detection, and our first hybrid implementation allowed replayed challenges (corrected and regression-tested).
+\end{itemize}
+
+\textbf{Relation to EduChain.} EduChain contributed a leakage-controlled LSTM early-warning evaluation on OULAD \cite{oulad}, a per-record credentialing contract with 18 property tests, and its gas cost. The present paper reuses only the \emph{threat model and the list of 18 properties} as background, and uses the per-record contract of \cite{educhainrepo} as baseline (V2b). It reports no deep-learning result; the batched and hybrid designs (D1, D2, D2-lean, D2-att), their tests and all measurements beyond the V2b baseline are new (Sect.~\ref{sec:v2b}).
+
+\section{Related Work}
+
+\textbf{Batching academic credentials.} Blockcerts anchors the Merkle root of a batch of certificates in one transaction and gives each holder an inclusion proof \cite{blockcerts}. Recent work evaluates Merkle batching and off-chain storage for academic micro-credentials on the Sepolia test network \cite{andrian2026} and sorted-pair Merkle batch issuance with encrypted IPFS storage \cite{prashanth2026}. These systems batch \emph{credentials}; they do not anchor model predictions or analyse per-record rules.
+
+\textbf{Anchoring AI decisions.} Karunarathne compares individual and Merkle-batched commitments of SHAP-explained fraud-detection decisions on an Ethereum-compatible network for 10 to 5,000 records \cite{karunarathne2026}; this is the closest single experiment to our comparison of per-record and batched anchoring, in another domain. G{\"u}rpinar and Gulum anchor Merkle roots of autonomous-agent decisions and test twelve tampering attacks \cite{gurpinar2026}. VAST-Blockchain combines Merkle commitments of decision evidence with an optimistic anchoring mechanism and slashable accountability \cite{partow2026}. In education, Ouf et~al.\ \cite{ouf2025} and Sangeetha and Shunmugan \cite{sangeetha2025} combine blockchain records with deep-learning performance prediction, without batching or challenges.
+
+\textbf{Challenges and fraud proofs.} Arbitrum lets honest parties identify and penalise a dishonest party through a challenge-based protocol \cite{arbitrum2018}; opML applies interactive fraud proofs to machine-learning inference (preprint) \cite{opml2024}. Plasma chains publish Merkle roots and rely on fraud proofs, and their best-known weakness is data unavailability when the operator withholds the underlying data \cite{plasma}. Our challenge is far simpler than these protocols: it checks three static rules on one disclosed leaf and does not verify inference.
+
+\textbf{Salted commitments and selective disclosure.} Hashing a value with a random salt and disclosing it selectively is standardised in SD-JWT \cite{sdjwt2025}; Saramago et~al.\ hide grades in an incremental Merkle tree of credential commitments with zero-knowledge proofs \cite{saramago2022}, a stronger privacy guarantee than the salting used here.
+
+\textbf{Positioning.} Each component of our hybrid design exists in the literature; what we did not find is an evaluation applying the \emph{same} executable properties to per-record, batched and hybrid anchoring of educational predictions, with cost and privacy. Our search was targeted, not systematic, and several 2026 references were assessed from their abstracts only.
+
+\section{System Model and Security Properties}
+
+\textbf{Actors.} The \emph{registrar}, i.e.\ the institution (preferably behind a multi-signature wallet), sets up courses, records official grades and issues credentials. \emph{AI engines} are accounts authorised to submit the outputs of the approved model. \emph{Verifiers} check credentials; \emph{auditors} investigate disputed predictions; \emph{students} receive their own prediction receipts.
+
+\textbf{Adversaries and goals} are taken from EduChain: a compromised engine that uses an unapproved model or tampers with records (A1, A2), a credential forger (A3) and a single compromised registrar key (A4). Goals: only approved models feed the registry (G1); predictions are attributable (G2); credentials certify official grades meeting a stored threshold (G3); records are immutable after grading (G4); credentials are verifiable and revocable (G5); governance can be transferred safely (G6). The registrar is trusted to enter correct grades. Table~\ref{tab:1} lists the 18 properties that operationalise these goals.
+
+\textbf{Outcome categories.} For each design and property, an executable scenario yields one of four outcomes. \emph{Enforced}: the attack transaction reverts. \emph{Verifiable}: a verification function behaves as required (e.g.\ a revoked credential no longer verifies). \emph{Conditionally challengeable}: the attack is accepted, but anyone who holds the opening of the faulty leaf can prove the violation on-chain, which invalidates the batch and de-authorises the engine. \emph{Audit-only}: the attack is accepted and the contract offers no on-chain way to prove it. The third category is weaker than the first: it is conditional on the disclosure of the faulty leaf (Sect.~\ref{sec:challenge}).
+
+\section{Designs Under Evaluation}
+
+\subsection{V2b: Per-Student Records (Baseline)}\label{sec:v2b}
+
+V2b stores, for each (student, course) pair, the predicted score, official grade, status, engine address, two timestamps and the commitments $h_M$ (model bundle), $h_x$ (input) and $h_R$ (encrypted report). A state machine (None $\to$ Evaluated $\to$ Graded $\to$ Issued $\to$ Revoked) freezes the record once graded; credentials require a grade above the course threshold. V2b is the per-record contract of \cite{educhainrepo} (\texttt{EduChainCredentialsV2}; same code under another name), in which the credential hash $h_C$ is recomputed at verification rather than stored. Re-measured with the gas script of \cite{educhainrepo}, every operation lies within 3 gas of the values reported for EduChain (issuance: 63,026 vs.\ 63,025 gas); Table~\ref{tab:2}, drawn with other random values, differs by at most 12 gas, all in calldata. V2b passes all 18 properties.
+
+\subsection{D1: Pure Merkle Batching}
+
+The engine submits one Merkle root per prediction round for a whole cohort; the registrar submits one root per batch of credentials. Each leaf is a double-hashed, salted commitment
+\begin{multline*}
+\mathit{leaf} = \operatorname{keccak256}\bigl(\operatorname{keccak256}\bigl(\operatorname{abi.encode}(\mathrm{student}, \mathrm{course}, \mathrm{score},\\
+h_M, h_x, h_R, \mathrm{salt})\bigr)\bigr)
+\end{multline*}
+with a fresh 256-bit random salt; credential leaves commit (student, course, grade, salt). Proofs have at most $\lceil \log_2{N} \rceil$ siblings. The contract checks the engine, the course and the \emph{declared} model of each batch; it cannot see individual scores or grades. A revocation list keyed by credential leaf supports revocation.
+
+\subsection{D2: Hybrid Anchoring (Official Implementation)}
+
+D2 batches predictions as in D1 but keeps grades and credentials per student, with the V2b state machine. A \texttt{closeCourse} call by the registrar ends the prediction phase: afterwards no prediction batch is accepted, which freezes predictions before grading. Rules that the contract can no longer check at write time (score $\le 100$, leaf model equal to the batch model, leaf course equal to the batch course) are made \emph{challengeable}: \texttt{challengePrediction} takes a leaf opening and its Merkle proof, recomputes the leaf, checks inclusion and, if a rule is violated, marks the batch invalid and revokes the engine's authorisation. An honest leaf cannot be challenged.
+
+Our first implementation accepted a challenge on a batch that was already invalid. A replayed challenge therefore de-authorised the engine again after the registrar had re-authorised it (Sect.~\ref{sec:challenge}). The official implementation, \texttt{EduChainHybridFixed}, rejects challenges on invalid batches. All D2 results in this paper refer to the corrected contract.
+
+\subsection{D2-lean: One Storage Slot per Batch (E4)}
+
+D2 stores four slots per batch (root, course, model, engine/count/time). D2-lean stores only $\operatorname{keccak256}(\mathrm{root}, \mathrm{course}, \mathrm{model}, \mathrm{engine})$ and emits the fields in an event. Verifiers and challengers must supply the four fields, which they obtain from the \texttt{PredictionBatch} event; wrong fields are rejected. All other rules are unchanged.
+
+\section{Experimental Methodology}
+
+\textbf{Toolchain.} Contracts are compiled with solc 0.8.24 and executed on a \textbf{local} EVM with the Prague gas schedule. No contract was deployed on a public test network or main network.
+
+\textbf{Synthetic and genuine commitments.} The benchmarks use synthetic commitments: random 32-byte values for $h_M$, $h_x$, $h_R$ and salts, and random scores in $[0, 100]$; gas depends on committed values only through the zero/non-zero pattern of calldata bytes. As an end-to-end check, we anchored 30 genuine predictions of the EduChain LSTM \cite{educhainrepo} (course BBB-2014J, week 16, with their model, input and encrypted-report hashes) in V2b, D2 and D2-att: every per-transaction cost stayed within 1.6 gas of its synthetic mean, all 30 leaves verified, the registrar check accepted the batch, and issuance was refused for the 2 students graded below the threshold.
+
+\textbf{Scenario.} One course offering is a cohort of $N \in \{10, 100, 1000\}$ students. Each prediction round ($k \in \{1, 2, 3, 4\}$; $k = 4$ corresponds to weeks 4, 8, 12 and 16 as in EduChain) produces one batch of $N$ leaves in D1, D2 and D2-lean, or $N$ \texttt{recordEvaluation} transactions in V2b. Per-student operations (grade, issuance) are measured on $S = 30$ students; batch transactions three times after one warm-up per batch type, so that the one-off first write of each batch counter is excluded. Deployment and configuration (once per institution) are excluded; \texttt{closeCourse} is included and amortised over $N$.
+
+\textbf{Life-cycle cost per student} (gas $G$; calldata bytes $B$ use the same expressions):
+\begin{align*}
+G_{\mathrm{V2b}} &= G_{\mathrm{first}} + (k-1)\,G_{\mathrm{refresh}} + G_{\mathrm{grade}} + G_{\mathrm{issue}}\\
+G_{\mathrm{D1}} &= \frac{k\,G_{\mathrm{predBatch}} + G_{\mathrm{credBatch}}}{N}\\
+G_{\mathrm{D2}} &= \frac{k\,G_{\mathrm{predBatch}} + G_{\mathrm{closeCourse}}}{N} + G_{\mathrm{grade}} + G_{\mathrm{issue}}
+\end{align*}
+
+\textbf{Cost decomposition without double counting.} Total gas = $21{,}000$ $+$ calldata gas (4 gas per zero byte, 16 per non-zero byte \cite{eip7623}) $+$ execution gas. Storage writes (\texttt{SSTORE}) are \emph{part of} execution gas, not added separately; an ablation varying only the number of slots written per batch quantifies their share. Calldata \emph{bytes}, which rollups post to the base layer, are a separate non-gas metric excluding the transaction envelope. No measured transaction reaches the EIP-7623 calldata floor of $21{,}000 + 10$ gas per token \cite{eip7623} (minimum margin 7,761 gas). No fee in currency is computed, since it would require assumed gas and ETH prices.
+
+\textbf{Security tests.} Each property is an executable scenario whose outcome is derived from the observed result; an outcome is recorded as \emph{enforced} only if the attack reverted with the expected custom error. A mutation check (a hybrid contract with the threshold and course-closing checks removed) is detected by three failing scenarios. Additional scenarios cover challenge soundness, replay, data withholding, misreported batch sizes and attempts to invalidate legitimate batches.
+
+\textbf{Privacy test.} For 100 students in each of V2b, D1 and D2, every transaction's calldata and every event are decoded with the public ABI, and the number of predicted scores recoverable in clear is counted.
+
+\textbf{Reproducibility.} One script regenerates all outputs from scratch; two complete runs gave identical life-cycle gas. Every table in this paper is generated from these outputs. Contracts, scripts and raw outputs are available at \url{https://github.com/charmaqm796/educhain-batching-evaluation}.
+
+\section{Results}
+
+\subsection{Which Properties Survive}
+
+Table~\ref{tab:1} gives the outcome of each property. V2b enforces or verifies all 18. D1 loses seven properties to audit-only detection: per-leaf model and score checks, the official grade required before issuance, the stored threshold, freezing after grading and after issuance, and protection against duplicate issuance. D2 enforces 10 properties and keeps 6 verification properties as in V2b, because grades and credentials remain per student and \texttt{closeCourse} freezes predictions before grading; 2 properties (approved model per leaf, score range) become conditionally challengeable, against an honest-but-faulty engine only (Sect.~\ref{sec:challenge}). D2-lean gives exactly the same outcomes as D2. In D1 and D2 the engine is recorded per batch and $h_M$, $h_x$ exist only in the off-chain opening, so G2 holds on-chain only at batch granularity.
+
+\begin{table}[t]
+\caption{Outcome of the 18 security properties (EduChain goals G1--G6). D2 is the corrected \texttt{EduChainHybridFixed}; D2-lean and D2-att have identical on-chain outcomes. $^{\dagger}$ Engine recorded per batch, not per prediction. * Against an honest-but-faulty engine; audit-only against an equivocating engine unless the batch is registrar-checked (Sect.~\ref{sec:challenge}). $^{\ddagger}$ In D2, enforced per course: grading is possible only after \texttt{closeCourse} has frozen all predictions of the course.}\label{tab:1}
+\centering
+\fontsize{7.5}{9.6}\selectfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rcllll@{}}
+\toprule
+\textbf{\#} & \textbf{Goal} & \textbf{Property} & \textbf{V2b} & \textbf{D1} & \textbf{D2} \\
+\midrule
+1 & G1 & Only authorised engines submit & Enforced & Enforced & Enforced \\
+2 & G1 & Only the approved model hash is accepted & Enforced & Audit-only & Challengeable* \\
+3 & G1 & Scores bounded to $[0, 100]$ & Enforced & Audit-only & Challengeable* \\
+4 & G1 & Unknown or inactive course rejected & Enforced & Enforced & Enforced \\
+5 & G1 & Revoked engine can no longer submit & Enforced & Enforced & Enforced \\
+6 & G2 & Engine address stored for each prediction & Verifiable & Verifiable$^{\dagger}$ & Verifiable$^{\dagger}$ \\
+7 & G3 & No credential without official grade & Enforced & Audit-only & Enforced \\
+8 & G3 & Only the registrar enters grades & Enforced & Enforced & Enforced \\
+9 & G3 & Threshold read from storage, not from the call & Enforced & Audit-only & Enforced \\
+10 & G4 & Record frozen after grading & Enforced & Audit-only & Enforced$^{\ddagger}$ \\
+11 & G4 & Record frozen after issuance & Enforced & Audit-only & Enforced$^{\ddagger}$ \\
+12 & G5 & No duplicate issuance & Enforced & Audit-only & Enforced \\
+13 & G5 & Credential hash recomputable from state & Verifiable & Verifiable & Verifiable \\
+14 & G5 & Genuine credential verifies & Verifiable & Verifiable & Verifiable \\
+15 & G5 & Forged hash rejected & Verifiable & Verifiable & Verifiable \\
+16 & G5 & Revoked credential no longer verifies & Verifiable & Verifiable & Verifiable \\
+17 & G6 & Two-step admin transfer & Verifiable & Verifiable & Verifiable \\
+18 & G6 & Pending admin cannot act before accepting & Enforced & Enforced & Enforced \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Strength of the Challenge Mechanism}\label{sec:challenge}
+
+Conditional challengeability is not equivalent to preventive enforcement. The scenarios summarised below show why.
+
+\begin{itemize}
+\item \textbf{Withholding.} An engine that inserts an invalid leaf (score 1030) and never releases its opening keeps a valid batch and its authorisation; nobody can call \texttt{challengePrediction}. This is the data-availability problem known from Plasma \cite{plasma}. The guarantee therefore depends on each student receiving the opening of his or her own leaf, which the contract cannot enforce.
+\item \textbf{Scope.} A student holding only a valid receipt can verify it but cannot prove a violation in another student's leaf; the challenge also checks only three static rules, not that a score is the correct output of the model (neither does V2b).
+\item \textbf{Soundness.} Challenging an honest leaf, submitting a forged opening, or citing a wrong batch identifier all revert, and the batch stays valid; in D2-lean, supplying batch data that names another engine reverts as well.
+\item \textbf{Replay (negative result).} In the first implementation, a second challenge on an already invalid batch succeeded and, after the registrar had re-authorised the repaired engine, de-authorised it again. In the corrected contract the replay reverts and the engine stays authorised; a regression test passes on D2 and D2-lean and fails on the original, as intended.
+\item \textbf{Equivocation (negative result).} An engine can place two leaves for the same student in one batch: an honest leaf, whose opening it gives to the student, and a hidden one (score 1030, or a valid-looking 95). In D2 and D2-lean both leaves verify, the batch stays valid and the engine stays authorised; the student's own check cannot reveal the attack, and only the attacker holds the opening needed to challenge the hidden leaf. Against an equivocating engine, properties 2 and 3 are therefore audit-only, not challengeable, and two different predictions for the same student can both be presented later, which weakens attribution (G2).
+\item \textbf{Registrar attestation (D2-att).} In this variant a batch counts only after the registrar calls \texttt{acceptBatch}, having checked off-chain that the openings delivered by the engine reproduce the on-chain root, contain exactly one leaf per enrolled student, respect the three rules and match the declared count. Both forms of the attack were refused (root mismatch if the extra leaf is withheld from the registrar; duplicate, rule and count violations if delivered), and no leaf of a refused batch verifies; on-chain outcomes are those of D2. \texttt{acceptBatch} costs 51,474 gas per batch; for $k = 4$ the life cycle becomes 159,838, 93,127 and 86,455 gas per student for $N = 10$, 100 and 1,000 ($-57.1\,\%$, $-75.0\,\%$ and $-76.8\,\%$ vs.\ V2b; $+14.8\,\%$, $+2.3\,\%$ and $+0.2\,\%$ vs.\ D2). The guarantee is procedural, not preventive: the contract only enforces that the registrar accepted the batch; the registrar must be trusted, sees every prediction and can delay verification.
+\item \textbf{Unverified metadata.} The batch size declared by the engine is not checked: a batch of 3 leaves declared as 1,000,000 was accepted. It is metadata, not a security parameter, and our per-student normalisation uses the true $N$.
+\item \textbf{No finality.} D2 has no challenge window: a batch is valid immediately and can be invalidated at any later time, and challengers receive no reward.
+\end{itemize}
+
+A successful challenge costs 60,661, 63,078 and 65,503 gas for $N = 10$, 100 and 1,000 (longest proof path) in D2, and about 1\,\% more in D2-lean, which must also pass the batch data.
+
+\subsection{Transaction Costs}
+
+Table~\ref{tab:2} decomposes each transaction type. A prediction batch costs the same whatever $N$, because only a 32-byte root is posted; its execution gas is dominated by storage. Varying only the number of slots written per batch gives 126,285 gas with four slots, 59,619 with one and 37,414 with none, so about 88,871 gas of a D2 batch is storage. In D2, grading costs more than in V2b (51,211 vs.\ 31,952 gas) because it creates the per-student record, which in V2b already exists from the first prediction. Off-chain, in Python, building a 1,000-leaf tree took 14 ms and computing all its proofs 1.6 ms.
+
+\begin{table}[t]
+\caption{Mean cost per transaction type (gas; batch rows for $N = 100$, identical within 16 gas for $N = 10$ and 1,000). Total = $21{,}000$ $+$ execution $+$ calldata gas; storage is part of execution gas.}\label{tab:2}
+\centering
+\fontsize{8}{9.6}\selectfont
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Transaction} & \textbf{Total gas} & \textbf{Execution gas} & \textbf{Calldata gas} & \textbf{Calldata bytes} \\
+\midrule
+V2b first prediction & 122,714 & 99,098 & 2,616 & 196 \\
+V2b refresh & 51,671 & 28,055 & 2,616 & 196 \\
+V2b grade & 31,952 & 9,870 & 1,082 & 100 \\
+V2b issue & 63,025 & 41,083 & 942 & 68 \\
+D1 prediction batch & 126,173 & 103,437 & 1,736 & 132 \\
+D1 credential batch & 103,166 & 80,942 & 1,224 & 100 \\
+D2 prediction batch & 126,285 & 103,545 & 1,740 & 132 \\
+D2 \texttt{closeCourse} & 30,201 & 8,625 & 576 & 36 \\
+D2 grade & 51,211 & 29,127 & 1,084 & 100 \\
+D2 issue & 34,504 & 12,560 & 944 & 68 \\
+D2-lean prediction batch & 60,059 & 37,323 & 1,736 & 132 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Life-Cycle Cost and Prediction Frequency (E2)}
+
+Fig.~\ref{fig:gas} plots the per-student life-cycle gas against the number of predictions $k$. For $k = 4$, V2b costs 372,704 gas per student whatever $N$, and D2 costs 139,248, 91,068 and 86,250 gas for $N = 10$, 100 and 1,000, a saving of 62.6\,\% to 76.9\,\%. D1 is cheapest (60,788, 6,079 and 608 gas) because a student costs only a share of $k + 1$ batch transactions; but it has no on-chain grading step. The cost of D2 is bounded below by the per-student grade and credential (85,715 gas): this floor is the measured price of keeping preventive, per-student enforcement of the human-validated credential, which D1 gives up.
+
+The saving grows with prediction frequency, because each extra round costs every student one V2b refresh (51,671 gas) but only $1/N$ of a D2 batch. Fig.~\ref{fig:gas} shows the effect: as $k$ grows from 1 to 4, D2 saves 53.4\,\% to 62.6\,\% of the V2b gas at $N = 10$, 59.9\,\% to 75.6\,\% at $N = 100$ and 60.6\,\% to 76.9\,\% at $N = 1{,}000$. Frequent early warning is precisely where per-record anchoring is least affordable. Batched EV charging receipts show the same amortisation \cite{sejfuli2026}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=11cm]{fig1.png}
+\caption{Per-student life-cycle gas against the number of predictions per student $k$.}\label{fig:gas}
+\end{figure}
+
+\textbf{Batch size 1 (negative result).} In an earlier run with $k = 2$ and without \texttt{closeCourse}, one student per batch cost 32.0\,\% (D1) and 25.6\,\% (D2) more than V2b: a batch writes four new storage slots, whereas a refresh updates existing ones. Batching only pays for cohorts.
+
+\subsection{Calldata (E3)}
+
+Table~\ref{tab:3} reports calldata bytes per student, the quantity a rollup would post to its base layer. D2 reduces it by 76.4\,\% to 82.3\,\%; its floor of about 168 bytes is the grade (100 bytes) plus the issuance (68 bytes) transaction. D2-lean posts the same calldata as D2. We do not convert bytes into fees, which depend on the rollup and its data pricing.
+
+\begin{table}[t]
+\caption{Calldata bytes per student for $k = 4$ (transaction envelope excluded) and transactions per student.}\label{tab:3}
+\centering
+\fontsize{8}{9.6}\selectfont
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\textbf{N} & \textbf{V2b} & \textbf{D1} & \textbf{D2} & \textbf{Tx/student V2b / D1 / D2} \\
+\midrule
+10 & 952 & 62.8 ($-93.4\,\%$) & 224.4 ($-76.4\,\%$) & 6 / 0.500 / 2.500 \\
+100 & 952 & 6.3 ($-99.3\,\%$) & 173.6 ($-81.8\,\%$) & 6 / 0.050 / 2.050 \\
+1000 & 952 & 0.6 ($-99.9\,\%$) & 168.6 ($-82.3\,\%$) & 6 / 0.005 / 2.005 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{One Slot per Batch (E4)}
+
+D2-lean reduces a prediction batch from 126,285 to 60,059 gas ($-52.4\,\%$) with identical security outcomes and replay protection. Over the life cycle the gain is $-19.0\,\%$ for $N = 10$ but only $-2.9\,\%$ and $-0.3\,\%$ for $N = 100$ and 1,000, because the credential phase dominates. Verifiers must now retrieve the batch data from \texttt{PredictionBatch} event logs, which contracts cannot read and not every node retains: D2-lean shifts part of the data-availability burden from storage to off-chain log retrieval. Privacy is unchanged.
+
+\subsection{Privacy}
+
+Decoding all calldata and events for 100 students recovered 100 predicted scores in V2b and 0 in D1 and D2, \emph{in the absence of challenges}. Salting with a secret 256-bit random value makes dictionary and guessing attacks on a leaf infeasible; without a salt, a 101-valued score could be guessed by anyone knowing the other fields. Salting is hiding, not a zero-knowledge proof. Three disclosures remain.
+
+\begin{itemize}
+\item \textbf{Challenges.} A successful challenge publishes, permanently, the challenged student's address, course, score, model hash, input hash, report hash and salt, plus 4, 7 or 10 sibling hashes for $N = 10$, 100, 1,000. The siblings reveal nothing about other students, whose leaves are salted, but the challenged prediction becomes public. A student who challenges his or her own prediction must accept this.
+\item \textbf{Metadata.} The engine address, course identifier, declared batch size, timestamps and the number of batches per course are public in D1 and D2. Course identifiers are hashes of short codes: a dictionary of 28 OULAD module--presentation codes recovered BBB-2014J. Salting them is not an option, since the contract must read the course to reject unknown or inactive ones (property 4): the course is public by design, and hashing does not hide it.
+\item \textbf{Credentials (D2).} The student address and official grade are public at issuance, which also reveals which students passed. This is a design choice: credentials are meant to be shown, whereas the ``at-risk'' label is not.
+\end{itemize}
+
+\section{Discussion and Limitations}
+
+\textbf{What survives batching.} Batching preserves everything that can be checked at batch granularity (engine authorisation, course, declared model) and everything that remains per student (grades, thresholds, issuance, revocation). It loses what requires seeing each record at write time. A hybrid design can recover the credential guarantees at a cost floor of about 85,715 gas per student, but per-prediction rules can only be turned into conditional, disclosure-dependent detection. The receipt protocol (who receives which leaf opening, and when) is therefore part of the security design.
+
+\textbf{Receipt protocol and incentives.} Conditional guarantees depend on delivering leaf openings to students, which the contracts do not enforce. A deployment could send each opening and proof through the learning-management system, for a free check with \texttt{verifyPrediction}, or require signed acknowledgements of leaf hashes. Receipts address withholding but not equivocation, which needs registrar checking as in D2-att (Sect.~\ref{sec:challenge}). A challenge window and a challenger incentive, such as a forfeitable engine bond \cite{arbitrum2018}, would also be needed; neither is implemented here.
+
+\textbf{Limitations.} (i) All measurements come from a local EVM: they characterise gas and calldata, which are deterministic, but not latency, fee-market behaviour or rollup data fees, which need a test-network and rollup deployment. (ii) Apart from the 30-prediction check, commitments are synthetic: the pipeline was not run for a whole cohort over several weeks. (iii) The baseline is the contract of \cite{educhainrepo}, so it inherits its design choices. (iv) D1 lacks on-chain grading and is not functionally equivalent to V2b. (v) Properties are tested by scenarios, not formally verified; the code has not been independently audited. (vi) The challenge has no window or incentive and covers three rules. (vii) Our literature search was targeted, not systematic.
+
+\section{Conclusion}
+
+We compared per-record, batched and hybrid anchoring of educational early-warning predictions on identical properties, costs and privacy measures. Pure batching is the cheapest but leaves seven of 18 properties to off-chain audit. The hybrid keeps 10 properties enforced and 6 verifiable, turns two into conditionally challengeable ones, lowers per-student gas by 62.6\,\% to 76.9\,\% for four predictions, and hides predicted scores except when a challenge discloses them. Future work will anchor genuine predictions for whole cohorts, deploy on a test network and a rollup, add a challenge window and receipt protocol, and use commitments made before outcomes are known to enable verifiable prospective evaluation of early-warning models.
+
+\subsubsection*{Acknowledgements.} This work was carried out at the LAROSERI Laboratory, Faculty of Sciences, Chouaib Doukkali University, El Jadida, Morocco. The authors used Claude (Anthropic) as an AI assistant during the preparation of this work. The authors designed the study, verified all code and results, and take full responsibility for the content.
+
+\subsubsection*{Disclosure of Interests.} The authors have no competing interests to declare that are relevant to the content of this article.
+
+\begin{thebibliography}{18}
+
+\bibitem{educhainrepo}
+Charmaq, M., Baoufa, T., Kasri, M., Beni-Hssane, A.: EduChain reproducibility package: contracts, notebook and results. GitHub, \url{https://github.com/charmaqm796/educhain-reproducibility}, last accessed 2026/12/27.
+
+\bibitem{aiact}
+Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), Annex III. Official Journal of the European Union, L series (12.7.2024). \url{http://data.europa.eu/eli/reg/2024/1689/oj}
+
+\bibitem{oulad}
+Kuzilek, J., Hlosta, M., Zdrahal, Z.: Open University Learning Analytics dataset. Scientific Data 4, 170171 (2017). \url{https://doi.org/10.1038/sdata.2017.171}
+
+\bibitem{blockcerts}
+Blockcerts: cert-issuer, open-source issuer of blockchain certificates (software repository). \url{https://github.com/blockchain-certificates/cert-issuer}
+
+\bibitem{andrian2026}
+Andrian, N., Wiputra, R.: Improving scalability of blockchain-based micro-credentials using batching and off-chain storage. IET Blockchain 6(1), e70041 (2026). \url{https://doi.org/10.1049/blc2.70041}
+
+\bibitem{prashanth2026}
+Prashanth, B., Ramchander, M.: AcadVault: A privacy-first blockchain credential framework achieving O(1) batch issuance via Merkle tree and SSS-based distributed key recovery. In: 4th Int. Conf. on Sustainable Computing and Smart Systems (ICSCSS), pp. 1310--1317. IEEE (2026). \url{https://doi.org/10.1109/ICSCSS69635.2026.11645926}
+
+\bibitem{karunarathne2026}
+Karunarathne, K.: A two-tier blockchain architecture for verifiable explainable-AI audit trails: individual and Merkle-batched commitment of SHAP-based fraud-detection decisions. Journal of Artificial Intelligence and Capsule Networks 8(4), 299--323 (2026). \url{https://doi.org/10.36548/jaicn.2026.4.002}
+
+\bibitem{gurpinar2026}
+G{\"u}rpinar, T., Gulum, M.A.: Towards verifiable accountability for autonomous AI agents via cryptographic decision anchoring. Frontiers in Blockchain 9, 1975022 (2026). \url{https://doi.org/10.3389/fbloc.2026.1975022}
+
+\bibitem{partow2026}
+Partow, S., Nan, S.: VAST-Blockchain: Hybrid ledger anchoring for verifiable governance and auditability of aligned AI. In: IEEE Int. Conf. on AI and Data Analytics (ICAD), pp. 1--6. IEEE (2026). \url{https://doi.org/10.1109/ICAD69378.2026.11608876}
+
+\bibitem{ouf2025}
+Ouf, S., Ahmed, S., Helmy, Y.: A blockchain based deep learning framework for a smart learning environment. Scientific Reports 15, 19519 (2025). \url{https://doi.org/10.1038/s41598-025-03688-z}
+
+\bibitem{sangeetha2025}
+Sangeetha, A.S., Shunmugan, S.: Privacy-enabled academic certificate authentication and deep learning-based student performance prediction system using hyperledger blockchain technology. Journal of Parallel and Distributed Computing 204, 105119 (2025). \url{https://doi.org/10.1016/j.jpdc.2025.105119}
+
+\bibitem{arbitrum2018}
+Kalodner, H., Goldfeder, S., Chen, X., Weinberg, S.M., Felten, E.W.: Arbitrum: Scalable, private smart contracts. In: 27th USENIX Security Symposium, pp. 1353--1370. USENIX Association (2018).
+
+\bibitem{opml2024}
+Conway, K.D., So, C., Yu, X., Wong, K.: opML: Optimistic machine learning on blockchain. arXiv:2401.17555 (2024) [preprint]. \url{https://doi.org/10.48550/arXiv.2401.17555}
+
+\bibitem{plasma}
+Ethereum Foundation: Plasma chains. ethereum.org developer documentation. \url{https://ethereum.org/developers/docs/scaling/plasma} [online documentation, not peer-reviewed].
+
+\bibitem{sdjwt2025}
+Fett, D., Yasuda, K., Campbell, B.: Selective Disclosure for JSON Web Tokens. RFC 9901, IETF (2025). \url{https://www.rfc-editor.org/rfc/rfc9901}
+
+\bibitem{saramago2022}
+Saramago, R.Q., Meling, H., Jehl, L.N.: A privacy-preserving and transparent certification system for digital credentials. In: 26th Int. Conf. on Principles of Distributed Systems (OPODIS 2022), LIPIcs 253, 9:1--9:24 (2022). \url{https://doi.org/10.4230/LIPIcs.OPODIS.2022.9}
+
+\bibitem{eip7623}
+Wahrst{\"a}tter, T., Buterin, V.: EIP-7623: Increase calldata cost. Ethereum Improvement Proposals (2024). \url{https://eips.ethereum.org/EIPS/eip-7623} [specification, not peer-reviewed].
+
+\bibitem{sejfuli2026}
+Sejfuli-Ramadani, N., et al.: Cost-aware blockchain anchoring for auditable EV charging receipts: a batch-based proof-of-charge evaluation. Computers 15(12), 886 (2026). \url{https://doi.org/10.3390/computers15120886}
+
+\end{thebibliography}
+
+\end{document}
