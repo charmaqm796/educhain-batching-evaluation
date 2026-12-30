@@ -10,7 +10,7 @@ MECH = {
  4: ("CourseInactive", "CourseInactive", "CourseInactive / CourseClosed"),
  5: ("setAIEngine(false)", "setAIEngine(false)", "setAIEngine(false); also automatic after a proven violation"),
  6: ("engine stored per record (+ hM, hx per record)", "engine stored per batch; hM, hx only in off-chain opening", "same as D1"),
- 7: ("issueCredential requires Graded", "only registrar submits credential batches", "issueCredential requires Graded"),
+ 7: ("issueCredential requires Graded", "none (only the registrar submits batches, but the grade is never checked)", "issueCredential requires Graded"),
  8: ("onlyAdmin", "onlyAdmin", "onlyAdmin"),
  9: ("BelowThreshold, threshold from storage", "none (grade inside leaf, never checked)", "BelowThreshold"),
  10: ("state machine: BadState", "none (append-only, no freeze)", "closeCourse -> CourseClosed"),
