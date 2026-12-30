@@ -54,8 +54,8 @@
    "n": 7,
    "goal": "G3",
    "property": "No credential without official grade",
-   "outcome": "enforced",
-   "evidence": "engine cannot issue: NotAdmin; grade is inside each credential leaf"
+   "outcome": "audit-only",
+   "evidence": "credential accepted and verifies although no official grade was recorded"
   },
   {
    "design": "D1",
@@ -159,7 +159,7 @@
    "goal": "G1",
    "property": "Only the approved model hash is accepted",
    "outcome": "challengeable",
-   "evidence": "declared model checked per batch (ModelNotApproved); leaf-level: accepted; wrong model proven by third party (reason 2, 61,183 gas) -> batch invalid, engine de-authorised"
+   "evidence": "declared model checked per batch (ModelNotApproved); leaf-level: accepted; wrong model proven by third party (reason 2, 61,171 gas) -> batch invalid, engine de-authorised"
   },
   {
    "design": "D2",
@@ -167,7 +167,7 @@
    "goal": "G1",
    "property": "Scores bounded to [0, 100]",
    "outcome": "challengeable",
-   "evidence": "accepted; score 1030 proven by third party (reason 1, 59,066 gas) -> batch invalid, engine de-authorised"
+   "evidence": "accepted; score 1030 proven by third party (reason 1, 59,044 gas) -> batch invalid, engine de-authorised"
   },
   {
    "design": "D2",
